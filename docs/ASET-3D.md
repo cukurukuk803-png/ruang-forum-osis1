@@ -15,15 +15,14 @@ Unduh [Katalog.html](../art/Katalog.html) lalu buka dengan browser yang mendukun
 | beach, foam, ocean | Pasir, garis buih dan bidang air. Ocean memiliki morph target Swell dan Ripple. Kontrol bobot 0–1 secara bergantian untuk gelombang. |
 | sky, sun, cloud | Bola langit dengan normal ke dalam, matahari emisif dan awan dengan komponen Vapour. Atur posisi terpisah sesuai kamera. |
 | ../asa, ../asa-mobile | Gumpalan Cahaya dengan shape key Bloom, dua tingkat detail. Sumber di art/Lantern.blend. |
-| ../pendant | Versi alternatif lampion kertas dari art/Lentera.blend. Lentera aktif adalah hurricane dari art/Taman.blend. |
+| ../pendant | Versi alternatif lampion kertas dari art/Lentera.blend. Kedua lentera disimpan di katalog saja. |
 
 Semua ekspor memakai glTF 2.0, meter, sumbu Y ke atas. File sumber Blender memakai Z ke atas. Kamera di Taman.blend menghadap koleksi contoh. Setiap model dapat dipindah sendiri. Katalog memperlihatkan geometri dengan pencahayaan netral. Efek pantai lengkap dapat dilihat di beranda.
 
 ## Kontrol situs
 
-- Geser lentera dan lepaskan, atau ketuk dan gunakan tombol panah. Tali berputar di jangkar. Badan lentera tetap tegak pada engsel.
-- Usap ke kiri atau kanan untuk mengarahkan angin. Tekan Jeda suasana untuk menahan animasi lingkungan. Pengaturan reduced motion di sistem menghentikan gerakan otomatis.
-- js/pendants.js mengatur fisika, input, penghentian di luar layar dan tampilan cadangan. js/shades.js memuat model setelah interaksi, menyatukan bagian tanaman untuk instancing, membengkokkan batang menurut ketinggian lewat vertex shader, dan menggambar air serta kilau dengan fragment shader.
+- Usap ke kiri atau kanan untuk mengarahkan angin. Bunga dan ombak bergerak otomatis saat halaman terlihat. Pengaturan reduced motion di sistem menghentikan gerakan otomatis.
+- js/garden.js mengatur animasi, input, penghentian di luar layar dan tampilan cadangan. js/ocean.js memuat model saat taman terlihat, menyatukan bagian tanaman untuk instancing, membengkokkan batang menurut ketinggian lewat vertex shader, dan menggambar air serta kilau dengan fragment shader.
 - Langit, matahari, awan dan pantai di versi web menggunakan CSS dan shader ringan. GLB lingkungan disertakan terpisah untuk komposisi 3D berikutnya. Pada perangkat hemat data atau tanpa WebGL2, browser memakai WebP render Blender dan CSS. Tidak ada gambar generatif pada taman.
 - Foto asli berada di assets/foto, audio di assets/audio dan delapan poster di assets/images. Berkas arsip situs awal tetap utuh di root.
 

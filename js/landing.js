@@ -26,7 +26,7 @@ function heroSection(){
  const sky=h('div',{class:'sky','aria-hidden':'true'},h('i',{class:'sun'}),h('i',{class:'cloud near-cloud'}),h('i',{class:'cloud far-cloud'}))
  const birds=h('div',{class:'birds','aria-hidden':'true'})
  birds.innerHTML='<svg viewBox="0 0 150 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M4 34q11-3 21 8 4-12 17-14M65 16q8-2 17 7 6-9 14-8M82 54q7-3 14 6 2-7 10-10"/></svg>'
- return h('section',{class:'hero coast'},sky,birds,pendants(),
+ return h('section',{class:'hero coast'},sky,birds,flowerGarden(),
    h('div',{class:'hero-copy'},
      h('span',{class:'coast-label'},'Siswa SMP Kota Mataram'),
      h('h1',{},h('span',{class:'hl'},'Merayakan kisah,'),' ',h('em',{class:'hl'},'merawat asa.')),

@@ -58,29 +58,17 @@ const seaShader={
   gl_FragColor=vec4(col,1.);
  }`
 }
-export async function createShades(group,lamps){
+export async function createOcean(group){
  const canvas=document.createElement('canvas')
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true})
  if(!context)throw Error('WebGL2 unavailable')
- const [lamp,...flowers]=await Promise.all(['hurricane',...species,'grass'].map(asset))
+ const flowers=await Promise.all([...species,'grass'].map(asset))
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
  const scene=new T.Scene(),cam=new T.OrthographicCamera(0,1,1,0,.1,5000)
  cam.position.z=2400
  const sun=new T.DirectionalLight(0xfff1c7,2.1)
  sun.position.set(4,6,3)
  scene.add(sun,new T.HemisphereLight(0xfff9e6,0xa6c9ad,1.9))
- lamp.traverse(m=>{if(m.isLight)m.visible=false})
- for(const l of lamps){
-   l.model=lamp.clone()
-   l.model.traverse(m=>{
-     if(m.material?.name==='Amber'){
-       m.material=m.material.clone()
-       m.material.emissive.set(0xffae29)
-       l.bulb=m.material
-     }
-   })
-   scene.add(l.model)
- }
  const uniforms={time:{value:0},wind:{value:0},ratio:{value:1}}
  const sea=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({...seaShader,uniforms}))
  scene.add(sea)
@@ -128,17 +116,9 @@ export async function createShades(group,lamps){
      g.setMatrixAt(g.count++,obj.matrix)
    }
    garden.forEach(g=>g.instanceMatrix.needsUpdate=true)
-   for(const l of lamps)l.base=l.anchor.offsetLeft
  }
  function draw(){
    if(dead||!w||!h)return
-   for(const l of lamps){
-     l.model.visible=l.size>0
-     l.model.position.set(l.base+l.x,h-l.y,350)
-     l.model.scale.setScalar(l.size/1.34)
-     l.model.rotation.y=.16+Math.sin(uniforms.time.value*.56+l.index)*.075+l.angle*.85
-     l.bulb.emissiveIntensity=(l.shade.classList.contains('lit')?3.2:1.75)+.12*Math.sin(uniforms.time.value*3)
-   }
    renderer.render(scene,cam)
    group.classList.add('modeled')
  }
