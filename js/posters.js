@@ -18,6 +18,7 @@ function viewer({required,start=0,done}){
     const s=st[i],last=i===n-1;
     [...dots.children].forEach((d,k)=>d.className=k===i?'cur':st[k].b&&st[k].t?'ok':'');
     topic.textContent=posterTopics[i]
+    wrap.style.setProperty('--journey',(i+.5)/n*100+'%')
     const enlarged=cur?.classList.contains('zoom')
     zoom.textContent=enlarged?'1×':'2×'
     zoom.setAttribute('aria-label',enlarged?'Ukuran awal':'Perbesar dua kali')
@@ -29,7 +30,9 @@ function viewer({required,start=0,done}){
   }
   function chk(){
     const range=sc.scrollHeight-sc.clientHeight
-    dots.style.setProperty('--read',!cur?.naturalWidth?'0%':range<=0?'100%':Math.min(100,100*sc.scrollTop/range)+'%')
+    const progress=!cur?.naturalWidth?0:range<=0?1:Math.min(1,Math.max(0,sc.scrollTop/range))
+    dots.style.setProperty('--read',100*progress+'%')
+    wrap.style.setProperty('--dive',Math.round(45*progress)+'px')
     if(cur&&cur.complete&&cur.naturalWidth&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-24){if(!st[i].b){st[i].b=true;upd()}}}
   function show(k){
     i=k;err='';clearTimeout(tm);
@@ -104,7 +107,7 @@ function viewer({required,start=0,done}){
     try{await(document.fullscreenElement?document.exitFullscreen():wrap.requestFullscreen())}
     catch{err='Layar penuh tidak tersedia di browser ini.';upd()}
   }
-  wrap.append(h('div',{class:'vbar'},title,topic,fs,zoom,...(required?[]:[cls])),dots,sc,h('div',{class:'vfoot'},hint,h('div',{class:'vrow'},prv,nxt)));
+  wrap.append(reefScene(),h('div',{class:'vbar'},title,topic,fs,zoom,...(required?[]:[cls])),dots,sc,h('div',{class:'vfoot'},hint,h('div',{class:'vrow'},prv,nxt)));
   root.inert=true;document.body.classList.add('is-locked')
   show(start);queueMicrotask(()=>wrap.focus({preventScroll:true}));return wrap;
 }
@@ -114,7 +117,7 @@ function posterTab(main){
 }
 
 async function gatePage(){
-  root.replaceChildren(h('div',{class:'center'},h('div',{class:'spin'})));
+  root.replaceChildren(loadingBlock('Menyiapkan poster…'));
 
   document.body.append(viewer({required:true,done:async()=>{
     const r=await api('finish_gate',{});

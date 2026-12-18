@@ -123,17 +123,6 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://gjtjqxkyhozucxipcnpm.supabase.co wss://gjtjqxkyhozucxipcnpm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
 
-[[headers]]
-  for = "/ai"
-  [headers.values]
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "no-referrer"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
-    Cross-Origin-Opener-Policy = "same-origin"
-    Cross-Origin-Resource-Policy = "same-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://gjtjqxkyhozucxipcnpm.supabase.co wss://gjtjqxkyhozucxipcnpm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-    X-Frame-Options = "DENY"
 
 [[headers]]
   for = "/posters"
@@ -231,18 +220,6 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self' https://gjtjqxkyhozucxipcnpm.supabase.co wss://gjtjqxkyhozucxipcnpm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
 
-# FicTur AI (di-embed lewat iframe di /ai): butuh inline script/style + API AI, jadi CSP-nya terpisah.
-[[headers]]
-  for = "/fictur/*"
-  [headers.values]
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "no-referrer"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
-    Cross-Origin-Opener-Policy = "same-origin"
-    Cross-Origin-Resource-Policy = "same-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://api.groq.com https://generativelanguage.googleapis.com https://api.alfisy.my.id https://dark-mouse-4f60.cukurukuk803.workers.dev; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
-    X-Frame-Options = "SAMEORIGIN"
 
 # Aset statis: font, foto, poster, audio, video latar.
 [[headers]]

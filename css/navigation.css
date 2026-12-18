@@ -22,7 +22,7 @@
 @media(max-width:899px){
  .site-footer,.app,.site:not(:has(.site-footer)){padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  .site:has(.coast) .coast .hero-copy{top:14%}
- .app:has(.chat,.aiw,.split){height:100dvh}
+ .app:has(.chat,.split){height:100dvh}
  .app:has(.chat textarea:focus) .wayfinder{display:none}
  .wayfinder{view-transition-name:mobile-tabs}
  .wayfinder .way[aria-current]:before{view-transition-name:mobile-active}
@@ -38,7 +38,7 @@
 @media(min-width:900px){
  .app,.site:not(:has(.coast)){padding-right:100px}
  .site:has(.coast) main>:not(.coast),.site:has(.coast) footer{padding-right:94px}
- .app:has(.chat,.split,.aiw){height:100dvh;padding-bottom:14px}
+ .app:has(.chat,.split){height:100dvh;padding-bottom:14px}
  .wayfinder{
    top:50%;left:auto;right:0;bottom:auto;transform:translateY(-50%);width:68px;
    max-height:calc(100dvh - 30px);overflow:auto;scrollbar-width:none;

@@ -141,6 +141,10 @@ try{
  await at('.event').waitFor()
  assert.match(await at('.event').innerText(),/10[.:]30 WITA/)
  await visit('/posters')
+ await click('.topic-filters button:nth-child(2)')
+ assert.equal(await page.locator('.pth:visible').count(),2)
+ await click('.topic-filters button:first-child')
+ assert.equal(await page.locator('.pth:visible').count(),8)
  await click('.pth')
  if(await at('.vbar .btn').isVisible()){
    await click('.vbar .btn')

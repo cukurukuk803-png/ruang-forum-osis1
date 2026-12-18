@@ -8,7 +8,6 @@ const ROUTES={
   '/home':{t:'Beranda',who:'user',run:()=>shell(isAdmin?dashboardAdmin:dashboardUser)},
   '/chat':{t:'Obrolan Publik',who:'profile',run:()=>shell(pub)},
   '/private':{t:'Pesan Privat',who:'profile',run:()=>shell(priv)},
-  '/ai':{t:'Asisten AI',who:'profile',run:()=>shell(ai)},
   '/profile':{t:'Profil',who:'user',run:()=>shell(profile)},
   '/admin':{t:'Admin',who:'admin',run:()=>shell(admin)}
 };

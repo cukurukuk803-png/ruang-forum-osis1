@@ -1,0 +1,180 @@
+/* Landscape layers are lit and rendered in art/worlds.py. */
+.app[data-role=student],.site[data-room=kegiatan]{--land:url(/assets/sky/village.webp)}
+.app[data-role=admin],.site[data-room=berita]{--land:url(/assets/sky/city.webp)}
+.site[data-room=profil-osis]{--land:url(/assets/sky/hills.webp)}
+.site:is([data-room=berita],[data-room=kegiatan],[data-room=profil-osis]) .page-top,
+.app .dash .morning{
+ background:linear-gradient(120deg,#fff8df 6%,#fff2c2 26%,#9cd9ec);
+ padding-block:clamp(42px,5vw,85px);min-height:275px
+}
+.site[data-room=berita] .page-top,.app[data-role=admin] .dash .morning{
+ background:linear-gradient(120deg,#fff4dc 13%,#ffbb96 55%,#a892c4)
+}
+.site:is([data-room=berita],[data-room=kegiatan],[data-room=profil-osis]) .page-top:after,
+.app .dash .morning:after{
+ background:var(--land) right bottom/100% 100% no-repeat;
+ width:clamp(520px,65%,1000px);height:auto;aspect-ratio:2.5;mask-image:linear-gradient(90deg,transparent,#000 39%);max-height:none
+}
+.site[data-room] .page-top .wrap{position:relative}
+.site[data-room] .page-top p{max-width:min(42%,46ch);text-wrap:pretty}
+.site[data-room] .page-top h1{max-width:54%;text-wrap:balance}
+.dash .morning h1{max-width:48%}
+.app .dash .morning .eyebrow{font-size:12px;letter-spacing:.14em}
+.app:has([data-room=home]){background:linear-gradient(#fff2cc,#fff9ec 52%)}
+.app:has([data-room=home])>.daylight{display:none}
+.app .shortcuts .tile:nth-child(1){--plant:url(/assets/sky/city.webp);background:linear-gradient(140deg,#fff7ed,#ffc8a7)}
+.app .shortcuts .tile:nth-child(3){--plant:url(/assets/sky/village.webp);background:linear-gradient(140deg,#fff9db,#d4ecb2)}
+.app .shortcuts .tile:nth-child(4){--plant:url(/assets/sky/reef.webp);background:linear-gradient(140deg,#effffd,#78d6d1)}
+.app .shortcuts .tile:after{inset:auto -4% 0 auto;width:108%;height:52%;background-size:cover;background-position:center top;rotate:0deg;mask-image:linear-gradient(95deg,transparent 18%,#000 74%)}
+.app .shortcuts .tile:nth-child(2):after{height:64%;bottom:-15%}
+.app .shortcuts .tile{min-height:158px;font-size:17px}
+.app .shortcuts .tile svg:last-child{background:#fffdf5;border-radius:50%;padding:4px}
+.app .dash .tile.inbox{background:linear-gradient(115deg,#edfffd 25%,#82dedb);position:relative;isolation:isolate;overflow:hidden}
+.inbox:after{content:'';position:absolute;inset:auto -8% 0 auto;width:48%;aspect-ratio:2.5;background:url(/assets/sky/reef.webp) center/cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,black)}
+.app .dash .big{background:linear-gradient(145deg,#393e72,#24435f);position:relative;overflow:hidden;isolation:isolate}
+.app .dash .big:after{content:'';position:absolute;inset:0;z-index:-1;background:url(/assets/sky/city.webp) bottom right/75% auto no-repeat;opacity:.23}
+.app .numbers .metric{border:0;border-left:4px solid #ffb566;background:#fffdf6}
+.app[data-role=admin]:has(.split)>.daylight{background:var(--land) center bottom/max(750px,100%) auto no-repeat;opacity:.45;mask-image:linear-gradient(transparent 32%,black)}
+.app [data-room=admin] .detail{background:#fff7ecb8}
+.app .list button[aria-current]{background:#ffe7c9;box-shadow:inset 5px 0 #bd5027}
+.app .dash form{padding:clamp(17px,4vw,38px);background:#fffdf5}
+.app [data-room=profile] .bar{padding:32px 22px;background:linear-gradient(110deg,#fff7d0,#ade8c6)}
+.app [data-room=profile] .page .card{border-radius:24px 24px 24px 6px}
+.app [data-room=profile] input:focus-visible,.dash form :is(input,textarea,select):focus-visible{outline:3px solid #2457e66b;outline-offset:2px}
+
+/* A shallow lagoon fades into deeper water below the reading surface. */
+.lagoon{pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:-1;isolation:isolate;
+ background:radial-gradient(ellipse at 38% -10%,#fff9ca 0,transparent 46%),linear-gradient(#89ebdf,#33afbc 44%,#075473)}
+.lagoon:before,.lagoon:after{content:'';position:absolute;pointer-events:none}
+.lagoon:before{inset:-20%;background:repeating-conic-gradient(from 132deg at 50% -10%,transparent 0deg 5deg,#fff9c228 7deg 10deg,transparent 13deg 22deg);mask-image:linear-gradient(#0009,transparent 85%)}
+.lagoon:after{inset:auto -3% -46px;height:min(43%,37vw);background:url(/assets/sky/reef.webp) center bottom/100% 100% no-repeat;translate:0 calc(-1 * var(--dive,0px))}
+.shoal{position:absolute;left:6%;top:35%;width:clamp(98px,13vw,216px);aspect-ratio:2;background:url(/assets/sky/fish.webp) center/contain no-repeat;translate:0 calc(-1 * var(--dive,0px));filter:drop-shadow(0 9px 9px #08526530)}
+.shoal.far{left:auto;right:3%;top:58%;scale:-.68 .68}
+.pearl{width:14px;aspect-ratio:1;position:absolute;bottom:32%;left:9%;border-radius:50%;border:1px solid #ffffff91;background:radial-gradient(circle at 32% 24%,white 5%,transparent 20%),#ffffff18;box-shadow:inset 0 -3px 4px #e8ffff80}
+.pearl:nth-child(4){left:14%;bottom:60%;width:8px;animation-delay:-3s}
+.pearl:nth-child(5){left:82%;bottom:21%;animation-delay:-5s}
+.pearl:nth-child(6){left:90%;bottom:42%;animation-delay:-2s}
+.pearl:nth-child(7){left:74%;bottom:52%;width:7px;animation-delay:-1s}
+.pearl:nth-child(8){left:6%;bottom:8%;width:20px;animation-delay:-4s}
+.site[data-room=posters] .page-top{padding-block:clamp(50px,6vw,98px)}
+.site[data-room=posters] .page-top:after{display:none}
+.site[data-room=posters] .lagoon{mask-image:linear-gradient(90deg,transparent 16%,black 72%)}
+.site[data-room=posters] .lagoon:after{height:80%;left:38%;bottom:0}
+.site[data-room=posters] .shoal{left:54%;top:8%}
+.site[data-room=posters] .far{left:auto;right:3%;top:24%}
+.app:has([data-room=private]){--brand:#00645e;--brand-700:#024e4b;--brand-050:#daf8ed}
+.app>.lagoon{background:radial-gradient(ellipse at 25% 0,#fff9d9,transparent 52%),linear-gradient(#a2ece5,#91dedd 53%,#3ca2b4)}
+.app>.lagoon:after{height:27%;opacity:.82}
+.app [data-room=private] .notice{background:#fffdf1ed}
+.app [data-room=private] .send-state,.app [data-room=private] .typing{color:#112f45;text-shadow:0 0 4px white,0 0 8px white}
+.app [data-room=private] .m.mine .bub{--puff:#fff2b9}
+.app [data-room=private] .m .bub:before{width:12px;height:12px;bottom:calc(100% - 5px);border-radius:100%;background:var(--puff);box-shadow:14px -6px 0 -2px var(--puff)}
+.viewer:before{display:none}
+.viewer .lagoon{background:radial-gradient(ellipse at 50% 0,#298b9d,transparent 60%),linear-gradient(#114156,#156880,#063850)}
+.viewer .vbar,.viewer .vdots{background:#0c354fea}
+.viewer .vdots{border-radius:0 0 18px 18px;padding-bottom:12px}
+.viewer .vfoot{background:#0c354f}
+.viewer .vscroll{overscroll-behavior:contain}
+.viewer .vscroll img{border:3px solid #fff9ee}
+.lost{position:relative;isolation:isolate;min-height:100svh;text-align:center;padding:20px;gap:10px}
+.lost strong{font:400 clamp(88px,17vw,196px)/1 var(--font-display)}
+.lost h1{font:400 36px/1 var(--font-display);margin:0}
+.lost .lagoon{background:linear-gradient(#a4f3ed,#d7f4e9 52%,#368fa5)}
+.lost .btn{margin-top:18px}
+/* City journal and countryside calendar */
+.site[data-room=berita] .newslist .news-item,.site .about-card{border:1px solid #e7daba;background:#fffdf6;border-radius:24px;padding:17px;box-shadow:0 8px 24px #53291309}
+.site[data-room=berita] .article-sec{background:linear-gradient(165deg,#ffdeba,transparent 34rem)}
+.site .article__media{border-radius:28px;overflow:hidden;box-shadow:0 12px 42px #914b2520}
+.site .article__body{font-size:clamp(17px,1.4vw,20px)}
+.reading-line{position:fixed;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#eb772d,#ffd84d);z-index:105;transform-origin:left;pointer-events:none}
+.site[data-room=kegiatan] .event{border-radius:22px;background:#fffdf7;padding:clamp(16px,3vw,32px);border:1px solid #dfe8cf;box-shadow:0 8px 26px #1c51440a}
+.site .event__side{background:linear-gradient(135deg,#e6f6de,#fff3bd);border-radius:18px;color:#1b563f;padding:17px}
+.site .about-card:nth-child(3n+1){background:#e6f6fa}
+.site .about-card:nth-child(3n+2){background:#fff0c4}
+.site .about-card:nth-child(3n){background:#e7f4d8}
+.site .about-card b{font:400 24px var(--font-display)}
+.site .about p{line-height:1.75;max-width:58ch}
+.auth .auth-card{border-radius:34px 34px 34px 10px;background:#fff9edf5;box-shadow:0 24px 70px #6b350f30}
+.auth .auth-kicker{font-size:11px;text-align:center;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#88331c;margin-bottom:-9px}
+.auth .auth-card .tabs{background:#f6e4cb}
+.auth .auth-card .tabs:before{background:#fffdf8;box-shadow:0 2px 6px #63251525}
+.auth .auth-card .btn.b{background:linear-gradient(115deg,#9f351e,#772d27);border:none}
+.empty .loading-shape,.retry:before{content:'';display:block;width:100px;height:62px;margin:auto;background:url(/assets/sky/fish.webp) center/contain no-repeat}
+.splash{background:linear-gradient(#9cdbed,#fff9ed)}
+@media(max-width:800px){
+ .site[data-room] .page-top:not(:has(.lagoon)),.app .dash .morning{padding:26px 18px clamp(120px,36vw,245px);min-height:0}
+ .site[data-room] .page-top .wrap{width:100%;padding-inline:4px}
+ .site[data-room] .page-top h1,.site[data-room] .page-top p,.app .dash .morning h1{max-width:100%}
+ .site:is([data-room=berita],[data-room=kegiatan],[data-room=profil-osis]) .page-top:after,.app .dash .morning:after{width:100%;mask-image:none;max-height:245px}
+ .app .shortcuts .tile{font-size:15px;min-height:140px}
+ .site[data-room=posters] .page-top{padding:23px 18px 142px;background:#ddfaf4}
+ .site[data-room=posters] .lagoon{mask-image:linear-gradient(transparent 30%,black 80%)}
+ .site[data-room=posters] .lagoon:after{left:0;height:29%}
+ .site[data-room=posters] .shoal{top:auto;bottom:60px;left:11%}
+ .site[data-room=posters] .far{left:auto;right:12%;bottom:44px}
+ .app>.lagoon:after,.viewer .lagoon:after,.lost .lagoon:after{height:32%;background-size:auto 100%}
+ .viewer .vscroll:not(:has(.zoom)) img{width:calc(100% - 10px)}
+ .lost .shoal{top:13%}
+ .lost .shoal.far{top:70%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lagoon .shoal{animation:glide 9s ease-in-out infinite alternate;transition:translate .6s}
+ .lagoon .far{animation-duration:13s;animation-delay:-4s}
+ .pearl{animation:rise 7s linear infinite}
+ .lagoon:before{animation:sunbeams 8s ease-in-out infinite alternate}
+ .lagoon:after{transition:translate .45s ease-out}
+ .daylight .orb{translate:0 var(--distance,0px)}
+ .daylight .flight{translate:0 calc(var(--distance,0px) + var(--dive,0px))}
+ .site .newslist .news-item,.about-card,.site .event{transition:transform .35s var(--ease-soft)}
+ .site .news-item:hover,.site .event:focus-within,.about-card:hover{transform:translateY(-5px)}
+ .app .shortcuts .tile:is(:hover,:focus-visible):after{transform:scale(1.1) translateY(-3%)}
+ .app .shortcuts .tile:active{transform:scale(.965)}
+ .empty .loading-shape{animation:glide 2s ease-in-out infinite alternate}
+ @supports(animation-timeline:scroll()){
+  .reading-line{animation:reading linear both;animation-timeline:scroll(root)}
+  .site:is([data-room=berita],[data-room=kegiatan],[data-room=profil-osis]) .page-top:after,.app .dash .morning:after{animation:pass-by linear both;animation-timeline:scroll(root);animation-range:0 480px}
+ }
+}
+@keyframes glide{0%{transform:translate(-6%,8%) rotate(-6deg)}50%{transform:translate(18%,-22%) rotate(3deg)}100%{transform:translate(45%,2%) rotate(-4deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(100px)}18%,70%{opacity:.8}100%{opacity:0;transform:translate(22px,-180px)}}
+@keyframes sunbeams{to{transform:skewX(10deg);opacity:.56}}
+@keyframes reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pass-by{to{transform:translateY(78px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.reading-line{display:none}.lagoon{--dive:0px}}
+@supports not (animation-timeline:scroll()){.reading-line{display:none}}
+.lagoon .burst{animation:none;bottom:auto;z-index:1}
+.site .gallery{padding-top:22px}
+.gallery-tools,.topic-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gallery-tools{justify-content:space-between;margin:0 0 18px;font-size:14px;font-weight:600}
+.topic-filters button{background:#fffdf7;border:1px solid #b4d3cf;color:#154957;padding:9px 15px;border-radius:28px;min-height:44px;font:inherit;cursor:pointer}
+.topic-filters button[aria-pressed=true]{color:white;background:#10586a;border-color:transparent}
+.gallery .pth[hidden]{display:none}
+@media(max-width:620px){.topic-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}.gallery-tools{font-size:13px}}
+.site .about-card{color:var(--navy);text-decoration:none}
+.site .about-card b{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.about-card svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.site .about-card:hover b{color:#1b44bc}
+.site:is([data-room=kegiatan],[data-room=berita]) .empty-state{background:linear-gradient(120deg,#fffcf4,#fff0ce);position:relative;isolation:isolate;overflow:hidden}
+.site:is([data-room=kegiatan],[data-room=berita]) .empty-state:after{content:'';position:absolute;bottom:0;right:0;width:44%;aspect-ratio:2.5;background:var(--land) center bottom/contain no-repeat;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000);opacity:.4}
+@media(max-width:800px){
+ .site[data-room=berita] .page-top:not(:has(.lagoon)){padding-bottom:clamp(152px,42vw,265px)}
+ .site .gallery-tools>span{font-size:12px;color:#375265}
+ .viewer .vdots{position:relative;margin-bottom:10px}
+ .viewer .vdots:after{content:'';position:absolute;top:-8px;left:var(--journey);translate:-50% 0;width:34px;height:21px;background:url(/assets/sky/fish.webp) center/contain no-repeat;pointer-events:none}
+ .viewer .lagoon:after{height:38%;bottom:0}
+ .viewer .vscroll:not(:has(.zoom)) img{width:100%}
+ .app>.lagoon .shoal:first-child{top:23%}
+ .app>.lagoon .far{top:62%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .viewer .vdots:after{transition:left .55s var(--ease-soft)}
+ .topic-filters button{transition:background-color .2s,color .2s,transform .2s}
+ .topic-filters button:active{transform:scale(.96)}
+ .gallery .pth:not([hidden]){animation:surface-in .36s var(--ease-soft)}
+ .app:has([data-room=private]) .chat,.app:has([data-room=chat]) .chat{animation:surface-in .36s var(--ease-soft)}
+ html:has([data-room=posters],.lost)::view-transition-new(root){animation:submerge .48s var(--ease-soft)}
+ html:has([data-room=kegiatan],[data-room=berita])::view-transition-new(root){animation:cross-town .4s var(--ease-soft)}
+}
+@keyframes surface-in{from{opacity:.2;transform:translateY(12px)}}
+@keyframes submerge{from{opacity:.1;clip-path:ellipse(75% 8% at 50% 100%)}to{opacity:1;clip-path:ellipse(145% 142% at 50% 100%)}}
+@keyframes cross-town{from{opacity:.2;transform:translateX(3vw)}}

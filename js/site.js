@@ -20,7 +20,7 @@ const brandLockup=(cls)=>{
 let sidebarOpen=false
 function siteNav(active,items){
  const menu=items||A.nav.map(({to,label},i)=>[to,['house','chat','calendar','news','users'][i],label])
- const names={'/':'Beranda','/forum':'Forum','/kegiatan':'Agenda','/berita':'Berita','/profil-osis':'OSIS','/posters':'Poster','/home':'Utama','/private':'Privat','/chat':'Publik','/ai':'AI','/admin':'Admin'}
+ const names={'/':'Beranda','/forum':'Forum','/kegiatan':'Agenda','/berita':'Berita','/profil-osis':'OSIS','/posters':'Poster','/home':'Utama','/private':'Privat','/chat':'Publik','/admin':'Admin'}
  const account=authed()?(items?'/profile':'/home'):'/signin'
  const accountLabel=authed()?(items?'Profil saya':'Dashboard'):'Masuk'
  const tab=([href,key,label])=>h('a',{href,class:'way','aria-label':label,title:label,

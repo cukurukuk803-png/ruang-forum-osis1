@@ -3,17 +3,18 @@ const bar=(t,s)=>h('div',{class:'bar'},h('h1',{},t),h('p',{},s));
 
 function shell(fn){
   const p=location.pathname.replace(/\/+$/,'');
-  const items=me?[['/home','dashboard','Dashboard'],['/chat','chat','Obrolan publik'],['/private','private','Pesan privat'],['/ai','ai','FicTur AI'],['/posters','poster','Poster']]
+  const items=me?[['/home','dashboard','Dashboard'],['/chat','chat','Obrolan publik'],['/private','private','Pesan privat'],['/kegiatan','calendar','Agenda'],['/posters','poster','Poster']]
                 :[['/home','dashboard','Dashboard'],['/admin','admin','Admin'],['/posters','poster','Poster']]
   const nav=siteNav(p==='/forum'?'/chat':p,items)
   const main=h('main',{id:'main','data-room':p.slice(1)});
-  root.replaceChildren(h('div',{class:'app'},skyScene(['/chat','/private','/forum','/admin'].includes(p)),nav,main));
+  const landscape=p==='/private'?reefScene():skyScene(['/chat','/forum'].includes(p))
+  root.replaceChildren(h('div',{class:'app','data-role':isAdmin?'admin':'student'},landscape,nav,main));
   if(['/chat','/private','/admin'].includes(p)||p==='/forum')fitConversation()
   Promise.resolve(fn(main)).catch(e=>main.append(retryBlock(e)));
 }
 
 function notFound(){
-  root.replaceChildren(h('div',{class:'center'},h('h1',{},'404'),h('p',{},'Halaman tidak ditemukan.'),h('button',{class:'btn b',type:'button',onclick:()=>go(authed()?'/home':'/')},'Ke beranda')));
+  root.replaceChildren(h('div',{class:'center lost'},reefScene(),h('strong',{},'404'),h('h1',{},'Tersesat di laut?'),h('p',{},'Halaman yang kamu cari tidak ditemukan.'),h('button',{class:'btn b',type:'button',onclick:()=>go(authed()?'/home':'/')},'Ke beranda')));
 }
 
 function profileForm(onDone,first){
@@ -72,7 +73,7 @@ function authPage(tab){
   const previous=root.querySelector('.auth-card')
   const oldHeight=previous?.offsetHeight
   const card=h('section',{class:'auth-card','aria-labelledby':'auth-title'},
-    h('h1',{id:'auth-title'},tab==='signin'?'Masuk ke Ruang':'Masuk sebagai Admin'),
+    h('span',{class:'auth-kicker'},tab==='signin'?'Ruang siswa':'Ruang pengurus'),h('h1',{id:'auth-title'},tab==='signin'?'Masuk ke Ruang':'Masuk sebagai Admin'),
     tabs,body)
   if(previous){
     previous.replaceWith(card)
@@ -103,7 +104,6 @@ function authPage(tab){
     cleanup.push(()=>{motionPref.removeEventListener('change',stop);stop()})
   }
 }
-function ai(main){main.append(h('h1',{class:'sr-only'},'FicTur AI'),h('div',{class:'aiw'},h('iframe',{src:'/fictur/',title:'FicTur AI',referrerpolicy:'no-referrer'})))}
 
 function profile(main){
   const saved=h('p',{class:'saved',role:'status'})
@@ -209,7 +209,7 @@ function shortcuts(items){
 async function dashboardUser(main){
   const grid=dashboard(main,me.name,me.cls)
   const inbox=h('a',{href:'/private',class:'tile inbox'},ico('lock'),h('h2',{},'Pesan privat'),h('span',{},'Bercerita dengan pengurus OSIS'),ico('arrow'))
-  grid.append(shortcuts([['/forum','chat','Forum'],['/chat','public','Obrolan Publik'],['/ai','ai','FicTur AI'],['/posters','poster','Poster']]),inbox)
+  grid.append(shortcuts([['/forum','chat','Forum'],['/chat','public','Obrolan Publik'],['/kegiatan','calendar','Agenda'],['/posters','poster','Poster']]),inbox)
   const refresh=async()=>{
     if(document.hidden)return
     const {data}=await api('unread')

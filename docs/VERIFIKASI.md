@@ -9,7 +9,7 @@ Pembaruan 18 Desember 2026, berbasis main `800c654`. Semua 141 berkas sumber dal
 - **Navigasi** mempertahankan panel kanan pada lebar 900 piksel ke atas dan tab bawah serta tombol akun di layar kecil. Fokus keyboard, area sentuh, mode gerak terbatas dan area aman layar mendapat penyesuaian.
 - **Obrolan** membedakan pesan sendiri, siswa lain, anonim dan admin. Ruang publik memperjelas bahwa pengunjung tanpa akun bisa membaca sorotan. Riwayat memakai pemisah tanggal, status kirim, coba lagi, pemberitahuan pesan baru, dan kolom tulis yang menyesuaikan tinggi layar. Draf disimpan dalam memori tab sampai logout atau pemuatan ulang. Tidak ada penyimpanan isi pesan di localStorage. Pengaturan suara tetap tersimpan di perangkat.
 - **Admin** memakai daftar dan detail berdampingan pada desktop. Tombol kembali di HP memulihkan posisi daftar. Daftar memperbarui status balasan tanpa mematikan pembersihan rute. Dasbor memakai count-up, lima pengirim terakhir, statistik dan formulir terbit dengan label.
-- **Dashboard siswa** memakai langit pagi, empat pintasan, balasan privat, agenda mendatang dan berita. Profil memakai aksen taman, umpan balik simpan dan kontrol suara. Pembungkus FicTur memakai ruang yang tersedia. Isi `fictur/index.html` tidak diubah.
+- **Dashboard siswa** memakai langit pagi, empat pintasan, balasan privat, agenda mendatang dan berita. Profil memakai aksen taman, umpan balik simpan dan kontrol suara.
 - **Forum, agenda, profil OSIS dan berita** memakai tajuk alam, paragraf yang dapat dibaca, waktu WITA, pratinjau dan tombol perluas. Berita lama bisa dibuka langsung lewat slug meski tidak lagi di daftar 60 terbaru. Kegagalan API menampilkan kontrol coba lagi. Berkas data lama berisi contoh dan draf, tidak diterbitkan. Galeri mendukung zoom, fullscreen, Escape dan pengembalian fokus.
 - **Server** menyajikan CSS dan skrip lokal dalam dua permintaan mengikuti urutan index.html. Modul 3D dan vendor tetap terpisah. Kueri dibatasi menurut sesi. Migrasi aditif menambah kunci kirim unik per pengirim untuk mencegah duplikasi saat mencoba ulang. Respons pesan tidak memuat kunci atau ID pengirim internal. Percakapan privat yang telah diberi label anonim tetap anonim setelah mode dimatikan. Pesan publik lama dan informasi yang sudah terbaca tidak bisa ditarik kembali. Migrasi hanya dapat mengenali status anonim yang masih aktif pada data lama.
 
@@ -54,3 +54,12 @@ Jalankan `python3 scripts/package-site.py` setelah menambahkan berkas baru ke in
 - Model camar berasal dari assets/sky/gull.glb. Kedua kelompok sayap mengikuti sumbu X lokal. Awan dan bukit menggunakan hasil render transparan Blender agar tidak membutuhkan konteks WebGL tambahan. Jika model gagal dimuat, versi WebP tetap terlihat.
 - Sumber tersedia di art/Langit.blend dan art/sky.py. Situs dan paket Android sudah memuat semua hasil ekspor. Blender hanya diperlukan untuk membuat ulang aset.
 - Pada poster, periksa tombol 2× dan ketuk bagian gambar untuk memperbesar. Setelah kembali ke 1×, kontrol lanjut pada poster wajib tetap mengikuti waktu baca dan posisi gulir.
+
+## Pemandangan desa, kota dan laut
+
+Model dibuat di Blender lewat art/worlds.py dan disimpan di art/Dunia.blend. Versi web memakai render WebP transparan dari model yang sama. Aset GLB tersedia untuk pengembangan berikutnya. Camar di chat publik tetap memakai Three.js di perangkat yang mendukungnya.
+
+- Dashboard siswa dan agenda memakai desa. Berita dan dashboard admin memakai kota.
+- Ketuk area air di galeri poster atau pesan privat untuk membuat gelembung. Hindari interaksi dekoratif pada teks, tombol dan area mengetik.
+- Filter topik hanya ada pada galeri. Alur poster wajib tetap memuat delapan poster tanpa filter.
+- Periksa juga tampilan saat pengurangan gerakan diaktifkan. Indikator progres artikel mengikuti dukungan CSS scroll timeline pada peramban.

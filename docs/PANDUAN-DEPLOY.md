@@ -48,18 +48,16 @@ Situs ini statis tanpa build. Folder yang dipublish adalah isi folder
 ## Header keamanan
 
 `netlify.toml` sudah memuat CSP, HSTS, dan header lainnya untuk setiap rute.
-Dua hal yang perlu diingat bila menambah rute baru:
+Saat menambah rute baru
 
-1. Tambahkan rute baru ke daftar `[[headers]]` pada `netlify.toml`.
+   Tambahkan rute baru ke daftar `[[headers]]` pada `netlify.toml`.
    Rute tanpa header tidak akan mendapat CSP.
-2. Jangan memakai `/*` untuk CSP, karena `/fictur/*` memakai CSP-nya sendiri
-   (iframe AI butuh inline script).
 
 Daftar rute yang sudah dilindungi:
 
 ```
 /  /index.html  /signin  /signup  /login  /poster-wajib  /home
-/private  /ai  /posters  /profile  /admin  /berita  /berita/*
+/private  /posters  /profile  /admin  /berita  /berita/*
 /kegiatan  /profil-osis  /forum
 ```
 
@@ -82,7 +80,6 @@ menangani navigasi tanpa muat ulang halaman.
 | `/poster-wajib` | Poster wajib dilihat sampai habis | setelah masuk |
 | `/home` | Obrolan publik | siswa |
 | `/private` | Pesan privat | siswa |
-| `/ai` | FicTur AI | siswa |
 | `/profile` | Profil, suara, keluar | semua yang sudah masuk |
 | `/admin` | Percakapan privat | pengurus |
 

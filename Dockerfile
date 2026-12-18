@@ -6,7 +6,6 @@ COPY --chown=node:node index.html schema.sql server.mjs ./
 COPY --chown=node:node assets ./assets
 COPY --chown=node:node css ./css
 COPY --chown=node:node js ./js
-COPY --chown=node:node fictur ./fictur
 ENV NODE_ENV=production PORT=3000
 USER node
 EXPOSE 3000

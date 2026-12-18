@@ -23,7 +23,7 @@ for(const path of [folder,'assets/']){
 }
 assert.equal(total,22)
 console.log('PASS',total,'GLB files and embedded copies')
-for(const name of ['cumulus','gull','hills']){
+for(const name of ['cumulus','gull','hills','reef','city','fish','village']){
  const base='assets/sky/'+name
  const bytes=readFileSync(base+'.glb')
  assert.equal(bytes.toString('ascii',0,4),'glTF')

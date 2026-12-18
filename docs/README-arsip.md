@@ -39,7 +39,6 @@ docs/                 panduan aset, berita, dan deployment
 supabase/schema.sql   skema database + RLS (JALANKAN DULU, menghapus data lama)
 supabase/content.sql  tabel berita + agenda + fungsi public_feed (JALANKAN SETELAH schema.sql)
 supabase/admin.sql    mendaftarkan admin
-fictur/index.html     FicTur AI (agen AI), di-embed lewat iframe di /ai
 ```
 
 ## Rute
@@ -58,7 +57,6 @@ fictur/index.html     FicTur AI (agen AI), di-embed lewat iframe di /ai
 | `/poster-wajib` | Poster wajib dilihat sampai habis | setelah masuk |
 | `/home` | Obrolan publik | siswa |
 | `/private` | Pesan privat | siswa |
-| `/ai` | FicTur AI | siswa |
 | `/profile` | Profil, suara, keluar | semua yang sudah masuk |
 | `/admin` | Percakapan privat | pengurus |
 

@@ -20,7 +20,7 @@ input::placeholder,textarea::placeholder{opacity:1}
 .empty>svg,.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .empty>svg{color:var(--brand);padding:14px;width:52px;height:52px;background:var(--brand-050);border-radius:50%;margin:0 auto 12px}
 .app main{min-width:0}
-@media(min-width:900px){.app main:not(:has(.dash,.aiw)){flex:0 1 auto}}
+@media(min-width:900px){.app main:not(:has(.dash)){flex:0 1 auto}}
 .app{background:linear-gradient(#e5f6ff,transparent 480px),var(--cream)}
 .app:has([data-room=profile]){background:linear-gradient(#d9f1db,transparent 400px),var(--cream)}
 .app:has(:is([data-room=private],[data-room=admin])){background:linear-gradient(#fbdac9,#fff2df 45%,var(--cream));--brand:#87402f;--brand-700:#6e3525;--brand-050:#fde9de;--sh-blue:0 5px 14px #843a1d24}
@@ -152,7 +152,7 @@ main:is([data-room=chat],[data-room=private],[data-room=admin],[data-room=forum]
  .split .list,.split.sel .list{display:block;width:clamp(270px,29%,370px)}
  .split .detail{display:flex}
  .back{display:none}
- .app:has(.chat,.split,.aiw){padding-left:16px}
+ .app:has(.chat,.split){padding-left:16px}
 }
 @media(max-width:899px){
  .app:has(.chat textarea:focus) .wayfinder{display:flex}

@@ -174,7 +174,7 @@ app.get('/api/stats',adminOnly,async(req,res)=>res.json(await first(`select
  (select count(*) from messages_private where not from_admin and created_at>=cutoff) incoming
  from (select date_trunc('day',now(),'Asia/Makassar') as cutoff)d`)))
 app.use('/api',(req,res)=>fail(res,404),(err,req,res,next)=>{console.error(err.code||err.name);fail(res,500,'Gagal memproses permintaan')})
-for(const path of ['js','css','assets','fictur'])app.use('/'+path,express.static(path))
+for(const path of ['js','css','assets'])app.use('/'+path,express.static(path))
 app.use('/vendor/gsap',express.static('node_modules/gsap/dist'))
 app.use('/vendor/three',express.static('node_modules/three'))
 // Serve the small first-party files in two requests. Keep modules and vendor
@@ -192,9 +192,9 @@ const index=html.replace(/(?:<link rel="stylesheet" href="\/css\/[^"]+">\s*)+/g,
  .replace(/(?:<script defer src="\/js\/[^"]+"><\/script>\s*)+/g,'<script defer src="/ui.js"></script>\n')
 const other=index.replace(/<link rel="preload" href="\/assets\/garden\/.*?>/g,'')
 app.get(/.*/,(req,res)=>{
- if(/^\/(assets|js|css|vendor|fictur)\//.test(req.path))return res.sendStatus(404)
+ if(/^\/(assets|js|css|vendor)\//.test(req.path))return res.sendStatus(404)
  const landing=['/','/index.html'].includes(req.path)
- if(!landing&&!/^\/(signin|signup|login|home|poster-wajib|chat|private|ai|profile|admin|forum|berita(?:\/[^/]+)?|profil-osis|posters|kegiatan)\/?$/.test(req.path))res.status(404)
+ if(!landing&&!/^\/(signin|signup|login|home|poster-wajib|chat|private|profile|admin|forum|berita(?:\/[^/]+)?|profil-osis|posters|kegiatan)\/?$/.test(req.path))res.status(404)
  res.type('html').send(landing?index:other)
 })
 app.listen(env.PORT||3000,()=>console.log('Ruang Forum OSIS siap'))

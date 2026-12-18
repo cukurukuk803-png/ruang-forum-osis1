@@ -14,7 +14,7 @@ names = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
 files = {"Dockerfile", ".dockerignore", ".gitignore", "README.md", "robots.txt",
          "index.html", "404.html", "package.json", "package-lock.json",
          "schema.sql", "server.mjs"}
-folders = {"assets", "art", "css", "docs", "fictur", "js", "tests", "scripts", "references"}
+folders = {"assets", "art", "css", "docs", "js", "tests", "scripts", "references"}
 selected = []
 for name in names:
     path = Path(name)

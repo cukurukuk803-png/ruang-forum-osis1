@@ -5,7 +5,7 @@
    ========================================================================== */
 
 function pageTop(o){
-  return h('section',{class:'page-top'},skyScene(),
+  return h('section',{class:'page-top'},location.pathname==='/posters'?reefScene():skyScene(),
     h('div',{class:'wrap'},
       h('nav',{class:'crumbs','aria-label':'Remah roti'},
         h('a',{href:'/'},'Beranda'),h('span',{class:'dotsep'}),
@@ -78,7 +78,7 @@ function newsDetailPage(slug){
     if(!body.isConnected)return
     if(!n){
       document.title='Berita tidak ditemukan · '+A.brand.name;
-      body.replaceChildren(h('section',{class:'page-top'},skyScene(),
+      body.replaceChildren(h('section',{class:'page-top'},location.pathname==='/posters'?reefScene():skyScene(),
         h('div',{class:'wrap'},
           h('nav',{class:'crumbs','aria-label':'Remah roti'},h('a',{href:'/berita'},'Berita Sekolah'),h('span',{class:'dotsep'}),h('span',{},'Tidak ditemukan')),
           h('h1',{},'Berita tidak ditemukan'),
@@ -89,7 +89,7 @@ function newsDetailPage(slug){
     if(!body.isConnected)return
     document.title=n.title+' · '+A.brand.name;
 
-    body.replaceChildren(h('article',{class:'article'},
+    body.replaceChildren(h('article',{class:'article'},h('div',{class:'reading-line','aria-hidden':'true'}),
       h('div',{class:'article__media'},photo({src:n.image,alt:n.title,ratio:'16/9',priority:true})),
       h('div',{},
         h('nav',{class:'crumbs','aria-label':'Remah roti'},
@@ -160,11 +160,21 @@ function postersPage(){
   document.title='Poster Edukasi · '+A.brand.name;
   main.append(pageTop({crumb:'Poster Edukasi',eyebrow:'Galeri',title:'Poster edukasi',
     text:'Pilih topik yang kamu butuhkan. Ketuk bagian poster yang ingin kamu baca lebih dekat.'}));
-  main.append(h('section',{class:'sec',style:'padding-top:22px'},
-    h('div',{class:'wrap'},
-      h('div',{class:'pgrid'},...A.posters.map(posterCard))
-    )
-  ));
+  const cards=A.posters.map(posterCard)
+  const topics=[['Semua',null],['Perundungan',[0,5]],['Kesehatan',[1,2,3]],['Keamanan diri',[4,6,7]]]
+  const filters=h('div',{class:'topic-filters',role:'group','aria-label':'Topik poster'})
+  const count=h('span',{role:'status'},cards.length+' poster')
+  for(const [label,ids] of topics){
+    const choice=h('button',{type:'button','aria-pressed':String(!ids)},label)
+    choice.onclick=()=>{
+      for(const item of filters.children)item.setAttribute('aria-pressed',String(item===choice))
+      cards.forEach((card,i)=>card.hidden=!!ids&&!ids.includes(i))
+      count.textContent=(ids?.length||cards.length)+' poster'
+    }
+    filters.append(choice)
+  }
+  main.append(h('section',{class:'sec gallery'},h('div',{class:'wrap'},
+    h('div',{class:'gallery-tools'},filters,count),h('div',{class:'pgrid'},...cards))))
   MOTION.reveal(main);
 }
 
@@ -173,7 +183,7 @@ function aboutPage(){
   const{main}=publicShell({active:'/profil-osis'});
   document.title='Profil OSIS · '+A.brand.name;
   main.append(pageTop({crumb:'Profil OSIS',eyebrow:'Tentang Ruang Ini',title:'Profil OSIS',
-    text:'OSIS adalah bagian dari siswa yang bekerja untuk teman-temannya sendiri. Ruang ini adalah tempat semua itu bertemu.'}));
+    text:'Kenali teman-teman yang mendengarkan ceritamu dan menyusun kegiatan bersama.'}));
 
   const s=A.photos.story[1]||A.photos.story[0];
   main.append(h('section',{class:'sec'},
@@ -188,12 +198,12 @@ function aboutPage(){
         h('div',{},photo({src:assetUrl('foto',s.file),alt:s.alt,tone:s.tone,focal:s.focal,ratio:'16/9'}))))));
 
   const cards=[
-    {t:'Obrolan Publik',d:'Satu ruang terbuka untuk semua siswa. Tulis pertanyaan, pengalaman, atau kabar kegiatan. Tidak perlu identitas lengkap untuk ikut berdiskusi.'},
-    {t:'Pesan Privat',d:'Jalur satu-ke-satu dengan pengurus OSIS. Untuk hal yang ingin kamu sampaikan tanpa harus tampil di depan semua orang.'},
-    {t:'Mode Anonim',d:'Nama dan kelas disembunyikan di setiap pesan berikutnya. Bisa diubah kapan saja lewat Profil, tanpa kehilangan riwayat.'},
-    {t:'Poster Edukasi',d:'Sekumpulan poster yang wajib dibaca sebelum masuk ruang obrolan, sebagai pengingat cara bergaul dan berbagi.'},
-    {t:'Asisten AI',d:'Bantuan cepat untuk hal-hal praktis yang sering ditanyakan, dengan catatan bahwa keputusan tetap milik kamu.'},
-    {t:'Agenda Kegiatan',d:'Kabar kegiatan dipublikasikan di satu tempat agar tidak ada yang terlewat.'}
+    {to:'/forum',t:'Obrolan Publik',d:'Satu ruang terbuka untuk semua siswa. Tulis pertanyaan, pengalaman, atau kabar kegiatan. Tidak perlu identitas lengkap untuk ikut berdiskusi.'},
+    {to:isAdmin?'/admin':me?'/private':'/signin',t:'Pesan Privat',d:'Jalur satu-ke-satu dengan pengurus OSIS. Untuk hal yang ingin kamu sampaikan tanpa harus tampil di depan semua orang.'},
+    {to:me?'/profile':isAdmin?'/admin':'/signin',t:'Mode Anonim',d:'Nama dan kelas disembunyikan di setiap pesan berikutnya. Bisa diubah kapan saja lewat Profil, tanpa kehilangan riwayat.'},
+    {to:'/posters',t:'Poster Edukasi',d:'Sekumpulan poster yang wajib dibaca sebelum masuk ruang obrolan, sebagai pengingat cara bergaul dan berbagi.'},
+    {to:'/berita',t:'Berita',d:'Temukan kabar terbaru dan cerita dari kegiatan teman-teman di Mataram.'},
+    {to:'/kegiatan',t:'Agenda Kegiatan',d:'Kabar kegiatan dipublikasikan di satu tempat agar tidak ada yang terlewat.'}
   ];
   main.append(h('section',{class:'sec cream'},
     h('div',{class:'wrap'},
@@ -201,7 +211,7 @@ function aboutPage(){
         h('span',{class:'eyebrow'},'Isi Ruang'),
         h('h2',{},'Jelajahi ruang ini'),
         h('p',{},'Enam hal yang bisa kamu pakai di Ruang Forum OSIS.')),
-      h('div',{class:'about__grid'},...cards.map(c=>h('div',{class:'about-card'},h('b',{},c.t),h('p',{},c.d)))))));
+      h('div',{class:'about__grid'},...cards.map(c=>h('a',{class:'about-card',href:c.to},h('b',{},c.t,ico('arrow')),h('p',{},c.d)))))));
   MOTION.reveal(main);
 }
 

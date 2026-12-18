@@ -39,6 +39,10 @@ function chat({room,asAdmin=false,label,top,onSent}){
  }
  function near(){return history.scrollHeight-history.scrollTop-history.clientHeight<56}
  history.onscroll=()=>{
+   if(!MOTION.reduced()){
+     const depth=history.scrollTop/Math.max(1,history.scrollHeight-history.clientHeight)
+     box.closest('.app')?.style.setProperty('--dive',Math.round(42*depth)+'px')
+   }
    pinned=near()
    if(pinned){fresh.hidden=true;markRead()}
  }
