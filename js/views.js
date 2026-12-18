@@ -30,7 +30,7 @@ function profileForm(onDone,first){
     me={name:nm,cls:cl,is_anon:a.checked};await onDone()}},
     h('label',{class:'field',for:'n'},'Nama',n),
     h('label',{class:'field',for:'c'},'Kelas',c,h('small',{},'Contoh: VII-A, VIII-3, atau IX-C')),
-    h('label',{class:'sw',for:'a'},a,h('span',{},h('b',{},'Mode Anonim'),h('br'),h('small',{},'Nama dan kelasmu disembunyikan dari siswa lain dan admin. Bisa diubah kapan saja di Profil. Berlaku untuk pesan berikutnya.'))),
+    h('label',{class:'sw',for:'a'},a,h('span',{},h('b',{},'Mode Anonim'),h('br'),h('small',{},'Sembunyikan nama dan kelas dari siswa lain dan admin untuk pesan berikutnya. Ubah kapan saja di Profil.'))),
     er,b)}
 
 function adminForm(){
@@ -61,24 +61,38 @@ function authPage(tab){
   const body=tab==='signin'
     ?h('div',{class:'stack'},h('p',{class:'hint'},'Siswa SMP: isi identitas untuk mulai mengobrol.'),profileForm(startGate,true))
     :adminForm();
-  root.replaceChildren(h('div',{class:'auth'},
-    h('aside',{class:'auth-aside'},
-      brandLockup('auth-brand'),h('img',{class:'mini-asa',src:'/assets/asa.webp',alt:''}),
-      h('h2',{},'MERAYAKAN KISAH, MERAWAT ASA.'),
-      h('p',{},'Tempat siswa SMP Kota Mataram berbagi cerita, menyampaikan aspirasi, dan bertumbuh bersama OSIS.'),
-      h('ul',{class:'auth-points'},
-        h('li',{},ico('chat'),'Obrolan publik terbuka untuk semua siswa'),
-        h('li',{},ico('lock'),'Pesan privat hanya terlihat pengurus OSIS'),
-        h('li',{},ico('shield'),'Mode anonim tersedia kapan kamu butuh'))),
-    h('div',{class:'auth-main'},
-      h('div',{class:'auth-mobile'},brandLockup()),
-      h('div',{class:'auth-card'},
-        h('div',{class:'auth-card__head'},
-          h('span',{class:'eyebrow'},tab==='signin'?'Masuk sebagai Siswa':'Masuk sebagai Pengurus'),
-          h('h2',{},tab==='signin'?'Buat Identitasmu':'Login Pengurus')),
-        tabs,body))));
+  tabs.setAttribute('aria-label','Jenis akun')
+  tabs.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+    e.preventDefault()
+    const target=e.key==='Home'?0:e.key==='End'?1:tab==='signin'?1:0
+    tabs.children[target].click()
+  }
+  const previous=root.querySelector('.auth-card')
+  const oldHeight=previous?.offsetHeight
+  const card=h('section',{class:'auth-card','aria-labelledby':'auth-title'},
+    h('h1',{id:'auth-title'},tab==='signin'?'Masuk ke Ruang':'Masuk sebagai Admin'),
+    tabs,body)
+  if(previous){
+    previous.replaceWith(card)
+    tabs.querySelector('[aria-selected=true]').focus({preventScroll:true})
+  }else{
+    root.replaceChildren(h('div',{class:'auth'},
+      h('main',{class:'auth-main'},h('a',{class:'auth-brand',href:'/',title:'Kembali ke beranda'},brandLockup()),card)))
+  }
+  const auth=root.querySelector('.auth')
+  const scene=auth.querySelector('.grove')||autumnScene()
+  if(!scene.isConnected)auth.prepend(scene)
+  scene.animateRider()
   if(!MOTION.reduced()){
-    const ctx=gsap.context(()=>gsap.from(body,{x:tab==='login'?22:-22,opacity:0,duration:.28}))
+    const ctx=gsap.context(()=>{
+      if(!previous)gsap.from(card,{y:16,opacity:0,scale:.98,duration:.45,ease:'power3.out'})
+      if(previous){
+        gsap.from(card,{height:oldHeight,duration:.34,ease:'power2.inOut',clearProps:'height'})
+        gsap.fromTo(tabs,{'--selection':tab==='login'?'0%':'100%'},{'--selection':tab==='login'?'100%':'0%',duration:.31,ease:'power3.out'})
+      }
+      gsap.from(body.querySelectorAll('.field,.hint,.sw,.btn'),{x:previous?(tab==='login'?18:-18):0,y:previous?0:9,opacity:0,stagger:.045,duration:.32,ease:'power2.out'})
+    })
     const error=body.querySelector('.err')
     const observer=new MutationObserver(()=>{if(error.textContent)gsap.fromTo(error,{x:-4},{x:4,yoyo:true,repeat:3,duration:.06,onComplete:()=>gsap.set(error,{x:0})})})
     observer.observe(error,{childList:true})

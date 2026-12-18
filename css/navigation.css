@@ -36,24 +36,24 @@
  .way[aria-current] .way-short{margin-left:3px}
 }
 @media(min-width:900px){
- .app,.site:not(:has(.coast)){padding-left:100px}
- .site:has(.coast) main>:not(.coast),.site:has(.coast) footer{padding-left:94px}
+ .app,.site:not(:has(.coast)){padding-right:100px}
+ .site:has(.coast) main>:not(.coast),.site:has(.coast) footer{padding-right:94px}
  .app:has(.chat,.split,.aiw){height:100dvh;padding-bottom:14px}
  .wayfinder{
-   top:50%;left:18px;bottom:auto;transform:translateY(-50%);width:68px;
+   top:50%;left:auto;right:0;bottom:auto;transform:translateY(-50%);width:68px;
    max-height:calc(100dvh - 30px);overflow:auto;scrollbar-width:none;
    padding:10px;align-items:stretch;flex-direction:column;gap:12px;
    background:linear-gradient(165deg,#365b91e8,#172d51ee 52%,#0f203eee);
-   color:white;border:1px solid #ffffff80;border-radius:34px;
+   color:white;border:1px solid #ffffff80;border-radius:34px 0 0 34px;
    backdrop-filter:blur(22px);box-shadow:var(--glass);view-transition-name:desktop-rail;
  }
- .wayfinder.expanded{width:254px;border-radius:28px}
- .wayfinder.expanded:before{content:'';position:absolute;right:0;top:0;bottom:0;width:24px;border-radius:30px;background:#fff}
+ .wayfinder.expanded{width:254px;border-radius:28px 0 0 28px}
+ .wayfinder.expanded:before{content:'';position:absolute;right:0;top:0;bottom:0;width:24px;border-radius:30px 0 0 30px;background:#fff}
  .wayfinder .rail-switch{display:flex;background:transparent;border:0;padding:0;cursor:pointer;justify-content:flex-start}
  .rail-switch>svg:first-child{width:44px;height:44px;padding:9px;border-radius:50%;background:#ffffff20}
  .rail-switch span{font:17px var(--font-display);margin-left:10px}
- .rail-switch .fold{position:absolute;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--cream);color:var(--navy);padding:2px}
- .expanded .fold{rotate:180deg;right:-8px}
+ .rail-switch .fold{rotate:180deg;position:absolute;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--cream);color:var(--navy);padding:2px}
+ .expanded .fold{rotate:0deg;right:-8px}
  .way-list,.rail-user{border:none;background:none;box-shadow:none;backdrop-filter:none;border-radius:0}
  .way-list{flex:none;flex-direction:column;padding:0;gap:5px}
  .wayfinder .way,.wayfinder .rail-user{flex:none;justify-content:flex-start;gap:12px;padding:0 0 0 12px;border-radius:22px;width:100%;height:44px;font-size:14px;font-weight:550}

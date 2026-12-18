@@ -2,6 +2,8 @@
 
 [Pratinjau HP](docs/preview/390.png) · [Desktop](docs/preview/1360.png) · [Sidebar terbuka](docs/preview/sidebar.png) · [Katalog 3D offline](art/Katalog.html) · [Panduan aset](docs/ASET-3D.md) · [Prompt Codex CLI](docs/PROMPT-CODEX.md) · [Riset](docs/RISET.md)
 
+[Login HP](docs/preview/login-390.png) · [Login desktop](docs/preview/login-1360.png) · [Login admin](docs/preview/admin-mobile.png)
+
 ![Beranda taman pantai](docs/preview/1360.png)
 
 Unduh Katalog.html dan buka dengan browser WebGL2 untuk memeriksa 22 model dan mengekspor GLB satu per satu. Tidak perlu Blender. Berkas Blender utama untuk taman dan lentera logam ada di art/Taman.blend.
