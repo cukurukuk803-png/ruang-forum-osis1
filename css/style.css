@@ -141,34 +141,34 @@ a{color:inherit;text-decoration:none}
   transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease);
   -webkit-tap-highlight-color:transparent;
 }
-.btn:hover{transform:translateY(-1px)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:translateY(0) scale(.985)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .btn.y{--btn-bg:var(--yellow);--btn-fg:var(--navy);--btn-bd:var(--yellow);box-shadow:0 8px 20px rgba(255,216,77,.36)}
-.btn.y:hover{--btn-bg:#FFE173;box-shadow:0 12px 26px rgba(255,216,77,.46)}
+@media(hover:hover) and (pointer:fine){.btn.y:hover{--btn-bg:#FFE173;box-shadow:0 12px 26px rgba(255,216,77,.46)}}
 .btn.b{--btn-bg:var(--brand);--btn-fg:#fff;--btn-bd:var(--brand);box-shadow:var(--sh-blue)}
-.btn.b:hover{--btn-bg:var(--brand-700)}
+@media(hover:hover) and (pointer:fine){.btn.b:hover{--btn-bg:var(--brand-700)}}
 .btn.n{--btn-bg:var(--navy);--btn-fg:#fff;--btn-bd:var(--navy)}
-.btn.n:hover{--btn-bg:var(--navy-800)}
+@media(hover:hover) and (pointer:fine){.btn.n:hover{--btn-bg:var(--navy-800)}}
 .btn.g{--btn-bg:transparent;--btn-fg:var(--navy);--btn-bd:var(--line-strong)}
-.btn.g:hover{--btn-bd:var(--brand);--btn-fg:var(--brand);background:var(--brand-050)}
+@media(hover:hover) and (pointer:fine){.btn.g:hover{--btn-bd:var(--brand);--btn-fg:var(--brand);background:var(--brand-050)}}
 .btn.on-yellow{--btn-bg:var(--white);--btn-fg:var(--navy);--btn-bd:rgba(255,255,255,.7)}
-.btn.on-yellow:hover{--btn-bg:var(--yellow-100)}
+@media(hover:hover) and (pointer:fine){.btn.on-yellow:hover{--btn-bg:var(--yellow-100)}}
 .btn.ghost{--btn-bd:transparent;--btn-fg:var(--navy);padding:0 10px}
-.btn.ghost:hover{--btn-fg:var(--brand)}
+@media(hover:hover) and (pointer:fine){.btn.ghost:hover{--btn-fg:var(--brand)}}
 .btn.lg{min-height:52px;padding:0 28px;font-size:16px}
 .btn.sm{min-height:38px;padding:0 14px;font-size:13.5px}
 .btn.wide{width:100%}
 .btn.danger{--btn-fg:var(--danger);--btn-bd:rgba(196,43,43,.42)}
-.btn.danger:hover{background:var(--danger-bg)}
+@media(hover:hover) and (pointer:fine){.btn.danger:hover{background:var(--danger-bg)}}
 
 /* link with elegant underline */
 .ln{position:relative;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--brand);transition:gap var(--dur-2) var(--ease)}
 .ln::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--dur-2) var(--ease)}
-.ln:hover::after{transform:scaleX(1)}
-.ln:hover{gap:12px}
+@media(hover:hover) and (pointer:fine){.ln:hover::after{transform:scaleX(1)}}
+@media(hover:hover) and (pointer:fine){.ln:hover{gap:12px}}
 .ln svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- 6. Tags & pills ---------- */
@@ -232,7 +232,7 @@ a{color:inherit;text-decoration:none}
 .foot-col h4{margin:0 0 14px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);font-weight:700}
 .foot-col ul{display:grid;gap:10px}
 .foot-col a{color:rgba(255,255,255,.8);font-size:14.5px;transition:color var(--dur-2) var(--ease),padding-left var(--dur-2) var(--ease);display:inline-block}
-.foot-col a:hover{color:#fff;padding-left:5px}
+@media(hover:hover) and (pointer:fine){.foot-col a:hover{color:#fff;padding-left:5px}}
 .foot-bottom{margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
 .foot-bottom p{margin:0;font-size:13px;color:rgba(255,255,255,.6)}
 .foot-bottom .dotsep{background:rgba(255,255,255,.3)}
@@ -243,7 +243,7 @@ a{color:inherit;text-decoration:none}
 .page-top h1{font-family:var(--font-display);font-size:clamp(30px,4.4vw,50px);line-height:1.04;letter-spacing:-.015em;max-width:18ch}
 .page-top p{margin:14px 0 0;max-width:56ch}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--navy-400);margin-bottom:18px}
-.crumbs a:hover{color:var(--brand)}
+@media(hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--brand)}}
 
 /* ---------- 11. App shell ---------- */
 #root{min-height:100%}
@@ -334,7 +334,7 @@ input::placeholder,textarea::placeholder{color:var(--navy-400);opacity:.75}
 .split{flex:1;min-height:0;display:flex;gap:12px;padding:12px 12px 0}
 .list{width:100%;overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md)}
 .list button{display:block;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid var(--line-soft);background:none;cursor:pointer;min-height:62px;transition:background-color var(--dur-2) var(--ease)}
-.list button:hover{background:var(--ice)}
+@media(hover:hover) and (pointer:fine){.list button:hover{background:var(--ice)}}
 .list button[aria-current="true"]{background:var(--brand-050);box-shadow:inset 3px 0 var(--yellow)}
 .list small{color:var(--navy-400);display:block;margin-top:2px}
 .detail{display:none;flex:1;min-width:0;flex-direction:column}
@@ -361,7 +361,7 @@ input::placeholder,textarea::placeholder{color:var(--navy-400);opacity:.75}
 .viewer .btn.y{--btn-bg:var(--yellow);--btn-fg:var(--navy);--btn-bd:var(--yellow)}
 .pgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:14px 12px;align-content:start}
 .pth{padding:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;aspect-ratio:3/4;cursor:pointer;background:var(--ice);transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease)}
-.pth:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+@media(hover:hover) and (pointer:fine){.pth:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}}
 .pth img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- 17. AI frame ---------- */

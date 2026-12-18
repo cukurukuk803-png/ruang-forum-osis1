@@ -2,7 +2,7 @@
 
 ## Arah visual dan interaksi
 
-Dua video MP4 di [references](../references) memiliki hash SHA-256 yang sama. Keduanya disimpan sesuai nama kiriman. Panduan video mencakup penekanan judul, pengurangan garis dan elemen dekoratif, hierarki CTA, ruang antarbagian, tekstur, animasi data, stagger dan parallax. Di sini satu tombol utama mengarahkan siswa mulai menulis. Latar pantai dan bunga mengisi tepi, teks disusun di tengah. Tekstur lembut berasal dari render objek dan noise pada air. Tangkapan layar lentera hanya tersedia secara visual dalam percakapan. Ciri bentuknya dicatat di [brief](PROMPT-CODEX.md).
+Dari enam video MP4 di [references](../references), dua video pertama memiliki hash SHA-256 yang sama. Empat video lain memperlihatkan sidebar kaca, navigasi tab, prinsip gerak dan login musim gugur. Keduanya disimpan sesuai nama kiriman. Panduan video mencakup penekanan judul, pengurangan garis dan elemen dekoratif, hierarki CTA, ruang antarbagian, tekstur, animasi data, stagger dan parallax. Di sini satu tombol utama mengarahkan siswa mulai menulis. Latar pantai dan bunga mengisi tepi, teks disusun di tengah. Tekstur lembut berasal dari render objek dan noise pada air. Tangkapan layar lentera hanya tersedia secara visual dalam percakapan. Ciri bentuknya dicatat di [brief](PROMPT-CODEX.md).
 
 ## Implementasi yang dipelajari
 

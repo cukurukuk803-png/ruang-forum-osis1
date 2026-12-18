@@ -24,7 +24,7 @@ Semua ekspor memakai glTF 2.0, meter, sumbu Y ke atas. File sumber Blender memak
 - Usap ke kiri atau kanan untuk mengarahkan angin. Bunga dan ombak bergerak otomatis saat halaman terlihat. Pengaturan reduced motion di sistem menghentikan gerakan otomatis.
 - js/garden.js mengatur animasi, input, penghentian di luar layar dan tampilan cadangan. js/ocean.js memuat model saat taman terlihat, menyatukan bagian tanaman untuk instancing, membengkokkan batang menurut ketinggian lewat vertex shader, dan menggambar air serta kilau dengan fragment shader.
 - Langit, matahari, awan dan pantai di versi web menggunakan CSS dan shader ringan. GLB lingkungan disertakan terpisah untuk komposisi 3D berikutnya. Pada perangkat hemat data atau tanpa WebGL2, browser memakai WebP render Blender dan CSS. Tidak ada gambar generatif pada taman.
-- Foto asli berada di assets/foto, audio di assets/audio dan delapan poster di assets/images. Berkas arsip situs awal tetap utuh di root.
+- Foto asli berada di assets/foto, audio di assets/audio dan delapan poster di assets/images. Paket site (1).zip disusun ulang dari sumber aktif. Lihat [verifikasi](VERIFIKASI.md).
 
 ## Pembuatan ulang oleh agen
 

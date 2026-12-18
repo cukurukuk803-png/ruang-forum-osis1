@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#73aebb"/><stop offset="1" stop-color="#b2d5c2"/></linearGradient>
+  <linearGradient id="forest" x2=".4" y2="1"><stop stop-color="#407e89"/><stop offset="1" stop-color="#70b6a2"/></linearGradient>
+ </defs>
+ <path fill="#bbcfce" d="M0 160V71Q70 56 102 73T190 91Q205 90 225 82Q260 61 291 95L353 134L420 153L442 160ZM1440 160V61Q1372 66 1352 93L1286 113Q1268 109 1254 114L1160 160Z"/>
+ <path fill="url(#mist)" d="M0 160V38L21 42L49 62L83 64L124 92L190 107L220 131L243 133L313 160ZM1440 160V23L1407 45L1361 58L1326 93L1280 105L1245 138L1190 160Z"/>
+ <path fill="url(#forest)" d="M0 160V84L27 93L40 112L58 109L87 127L115 130L142 146L210 160ZM1440 160V88L1418 103L1404 105L1370 130L1342 133L1320 146L1265 160Z"/>
+ <path fill="#3d7f7e" d="M0 160V119L43 140L51 137L81 151L105 160ZM1440 160V117L1400 137L1386 136L1372 150L1335 160Z"/>
+</svg>

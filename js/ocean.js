@@ -22,6 +22,7 @@ function prepare(root){
    for(let i=0;i<colors.length;i+=3)o.material.color.toArray(colors,i)
    g.setAttribute('color',new T.BufferAttribute(colors,3))
    parts.push(g)
+   o.geometry.dispose();o.material.dispose()
  })
  const mesh=mergeGeometries(parts)
  parts.forEach(p=>p.dispose())
@@ -47,6 +48,9 @@ const seaShader={
   vec3 water=mix(vec3(.45,.865,.805),vec3(.16,.579,.731),smoothstep(.22,1.,y));
   water+=.13*(chop-.43)+.085*sin(30.*d+2.*t+chop+sin(x*4.))*(1.-y);
   water=mix(water,vec3(.85,.99,.98),.78*smoothstep(.77,.91,chop));
+  float sunPath=abs(p.x-.72);
+  float sparkle=smoothstep(.64,.84,chop+.1*sin(y*170.+t*1.6));
+  water+=vec3(.7,.46,.23)*sparkle*exp(-sunPath*12.);
   float band=abs(p.x-.72+(.5-chop)*.16);
   water=mix(water,vec3(1.,.933,.68),exp(-band*14.)*(.42+smoothstep(.49,.73,chop)*.58));
   water=mix(water,vec3(.9,.98,.96),smoothstep(.95,1.,y)*.55);
@@ -58,10 +62,7 @@ const seaShader={
   gl_FragColor=vec4(col,1.);
  }`
 }
-export async function createOcean(group){
- const canvas=document.createElement('canvas')
- const context=canvas.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true})
- if(!context)throw Error('WebGL2 unavailable')
+export async function createOcean(group,canvas,context){
  const flowers=await Promise.all([...species,'grass'].map(asset))
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
  const scene=new T.Scene(),cam=new T.OrthographicCamera(0,1,1,0,.1,5000)
@@ -87,13 +88,26 @@ export async function createOcean(group){
    const plant=new T.InstancedMesh(prepare(root),mat,180)
    plant.frustumCulled=false;scene.add(plant);return plant
  })
- let w,h,dead=false
+ // Only the bottom of the scene contains geometry. Keep positions in CSS pixels.
+ let w,h,dead=false,quality=1,samples=0,total=0
+ function resolution(){
+   const height=Math.ceil(h*.44)
+   const dpr=Math.min(1.5,devicePixelRatio,1650/w,Math.sqrt(690000/(w*height)))*quality
+   renderer.setSize(Math.ceil(w*dpr),Math.ceil(height*dpr),false)
+ }
+ function adapt(dt){
+   total+=dt
+   if(++samples<(total/samples>.05?8:50))return
+   const avg=total/samples,previous=quality
+   quality=avg>.023?Math.max(.66,quality-.17):avg<.017?Math.min(1,quality+.085):quality
+   if(quality!==previous)resolution()
+   total=samples=0
+ }
  function resize(){
    w=group.clientWidth;h=group.clientHeight
    if(!w||!h||dead)return
-   renderer.setPixelRatio(Math.min(1.4,devicePixelRatio,1550/w))
-   renderer.setSize(w,h,false)
-   cam.right=w;cam.top=h;cam.updateProjectionMatrix()
+   resolution()
+   cam.right=w;cam.top=h*.44;cam.updateProjectionMatrix()
    sea.scale.set(w,h*.295,1);sea.position.set(w*.5,h*.1475,-520)
    uniforms.ratio.value=w/h
    garden.forEach(g=>g.count=0)
@@ -101,16 +115,16 @@ export async function createOcean(group){
    const random=()=>((seed=seed*16807%2147483647)/2147483647)
    const obj=new T.Object3D()
    const small=w<720
-   const count=small?46:94
+   const count=small?48:92
    for(let i=0;i<count*1.5;i++){
      const grass=i>=count
      const k=grass?7:Math.floor(random()*7)
      const x=random(),edge=Math.pow(Math.abs(x*2-1),3)
      const depth=random()
-     const s=(.065+edge*(small?.165:.265))*h*(.54+.65*random())*(1-depth*.37)
+     const s=(.072+edge*(small?.23:.265))*h*(.54+.65*random())*(1-depth*.37)
      const g=garden[k]
      obj.position.set(x*w,-s*.12-depth*8,200+depth*100+(grass?-80:0))
-     obj.rotation.set(random()*.34-.15,random()*1.65-.83,random()*.52-.26)
+     obj.rotation.set(random()*.28+.01,random()*1.65-.83,random()*.52-.26)
      obj.scale.setScalar(s*(grass?2.05:1))
      obj.updateMatrix()
      g.setMatrixAt(g.count++,obj.matrix)
@@ -127,9 +141,11 @@ export async function createOcean(group){
    dead=true
    group.classList.remove('modeled')
    scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()})
+   canvas.removeEventListener('webglcontextlost',dispose)
    renderer.dispose();canvas.remove()
+   if(!context.isContextLost())renderer.forceContextLoss()
  }
  canvas.addEventListener('webglcontextlost',dispose)
  canvas.setAttribute('aria-hidden','true');group.prepend(canvas)
- return {resize,draw,dispose,tick(t,wind){uniforms.time.value=t;uniforms.wind.value=wind;draw()}}
+ return {resize,draw,dispose,tick(t,wind,dt){adapt(dt);uniforms.time.value=t;uniforms.wind.value=wind;draw()}}
 }

@@ -38,9 +38,9 @@ const A={
   // Latar video hero (16/9). File opsional — halaman tetap utuh tanpa file ini.
   background:{video:'/assets/background/landing-background.mp4',poster:'/assets/background/landing-poster.jpg'},
 
-  // Sumber data berita & agenda: PostgreSQL (kalau tabel sudah dibuat) dengan fallback JSON statis.
-  news:{table:'news_posts',file:'/data/berita.json'},
-  agenda:{table:'events',file:'/data/agenda.json'},
+  // Sumber data berita & agenda: API PostgreSQL, hanya konten yang sudah terbit.
+  news:{table:'news_posts'},
+  agenda:{table:'events'},
 
   // Navigasi publik.
   nav:[

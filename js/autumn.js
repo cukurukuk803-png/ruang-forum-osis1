@@ -39,12 +39,13 @@ function autumnScene(){
      legs[2*i+1].setAttribute('d',`M${x-2} ${y+4}h13`)
    }
  }
- pedal(0)
+ let phase=0
+ pedal(phase)
  scene.animateRider=()=>{
  const motion=gsap.matchMedia()
  motion.add('(prefers-reduced-motion:no-preference)',()=>{
-   const crank={angle:0}
-   gsap.to(crank,{angle:Math.PI*2,duration:1.25,repeat:-1,ease:'none',onUpdate:()=>pedal(crank.angle)})
+   const crank={angle:phase}
+   gsap.to(crank,{angle:phase+Math.PI*2,duration:1.25,repeat:-1,ease:'none',onUpdate:()=>{phase=crank.angle%(2*Math.PI);pedal(phase)}})
  })
  cleanup.push(()=>motion.revert())
  }

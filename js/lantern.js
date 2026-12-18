@@ -47,7 +47,9 @@ export async function mount(box,small){
    dead=true;cancelAnimationFrame(frame);resize.disconnect()
    document.removeEventListener('visibilitychange',resume)
    mesh.geometry.dispose();mesh.material.dispose();renderer.dispose()
+   canvas.removeEventListener('webglcontextlost',render.dispose)
    canvas.remove();box.classList.remove('ready')
+   if(!context.isContextLost())renderer.forceContextLoss()
  }
  canvas.addEventListener('webglcontextlost',render.dispose)
  return render

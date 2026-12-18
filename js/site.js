@@ -67,7 +67,7 @@ function siteFooter(){
 function publicShell(o={}){
   const nav=siteNav(o.active||location.pathname);
   const main=h('main',{id:'main'});
-  root.replaceChildren(h('div',{class:'site'},nav,main,o.noFooter?null:siteFooter()));
+  root.replaceChildren(h('div',{class:'site','data-room':(o.active||location.pathname).slice(1)},nav,main,o.noFooter?null:siteFooter()));
   return{main,nav};
 }
 
@@ -92,8 +92,10 @@ function loadingBlock(label){
     h('b',{},label||'Memuat…'));
 }
 
+const readingTime=n=>Math.max(1,Math.ceil(n.body.join(' ').trim().split(/\s+/).length/190))+' menit baca'
 const metaLine=(n)=>h('div',{class:'news-meta'},
-  h('span',{class:'tag'},n.category||'Kegiatan'),
+  h('span',{class:'tag'},n.category||'Berita'),
+  h('span',{class:'reading-time'},readingTime(n)),
   h('span',{class:'dotsep'}),
   h('time',{datetime:n.publishedAt||''},n.publishedAt?fmtDate(n.publishedAt):'Tanpa tanggal'));
 
@@ -104,7 +106,7 @@ function newsFeature(n){
       metaLine(n),
       h('h3',{},h('a',{href:'/berita/'+n.slug},n.title)),
       n.excerpt?h('p',{},readable(n.excerpt)):null,
-      h('span',{class:'ln'},'Baca selengkapnya',ico('arrow'))));
+      h('a',{class:'ln',href:'/berita/'+n.slug},'Baca selengkapnya',ico('arrow'))));
 }
 
 function newsItem(n){
@@ -139,7 +141,7 @@ function forumCard(m){
 
 function agendaList(list){
   if(!list.length)return emptyState({icon:'calendar',title:'Belum ada agenda terdaftar',
-    text:'Jadwal kegiatan OSIS akan tampil di sini begitu kurikulum kegiatan dipublikasikan.'});
+    text:'Kegiatan selanjutnya akan muncul di sini setelah diumumkan OSIS.'});
   return h('ul',{class:'agenda'},...list.map(e=>{
     const d=e.startsAt?new Date(e.startsAt):null;
     const past=d&&d.getTime()<Date.now();
@@ -150,7 +152,7 @@ function agendaList(list){
         e.description?h('p',{},readable(e.description)):null,
         h('div',{class:'agenda__row'},
           h('span',{class:'tag outline'},e.category||'Kegiatan'),
-          d?h('span',{class:'event__when'},ico('clock'),fmtDateFull(e.startsAt)+(e.endsAt?' — '+fmtDate(e.endsAt):'')):null,
+          d?h('span',{class:'event__when'},ico('clock'),eventTime(e.startsAt)+(e.endsAt?' — '+fmtDate(e.endsAt):'')):null,
           e.location?h('span',{class:'event__when'},ico('pin'),e.location):null)));
   }));
 }
@@ -169,16 +171,19 @@ function initLinkInterception(){
     const p=url.pathname+url.search+url.hash;
     if(url.pathname===location.pathname&&!url.search&&!url.hash){return}
 
-    go(url.pathname);
+    go(p);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(url.hash){const t=document.getElementById(url.hash.slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+      if(url.hash){const t=document.getElementById(url.hash.slice(1));if(t)t.scrollIntoView({behavior:MOTION.reduced()?'instant':'smooth',block:'start'})}
       else scrollTo({top:0,behavior:'auto'});
     }));
   });
 }
 // ---------- Dispatcher rute publik ----------
 function renderPublicRoute(p){
-  const slug=p.startsWith('/berita/')?decodeURIComponent(p.slice(8).replace(/\/+$/,'')):null;
+  let slug
+  if(p.startsWith('/berita/')){
+    try{slug=decodeURIComponent(p.slice(8))}catch{return notFound()}
+  }
   const base=p.startsWith('/berita/')?'/berita':p;
   document.title=(document.title||A.brand.name);
   if(base==='/')return landingHome();

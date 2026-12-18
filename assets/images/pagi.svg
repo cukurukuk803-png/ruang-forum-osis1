@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240">
+ <defs>
+  <linearGradient id="s" x2="0" y2="1"><stop stop-color="#fffad1"/><stop offset="1" stop-color="#ffcb59"/></linearGradient>
+  <linearGradient id="a" x2=".2" y2="1"><stop stop-color="#95cfc0"/><stop offset="1" stop-color="#448e89"/></linearGradient>
+  <linearGradient id="b" x2=".4" y2="1"><stop stop-color="#448c86"/><stop offset="1" stop-color="#24636d"/></linearGradient>
+ </defs>
+ <circle cx="368" cy="111" r="83" fill="#fff3c3" opacity=".3"/>
+ <circle cx="368" cy="111" r="59" fill="url(#s)"/>
+ <path fill="#fffdf5" opacity=".85" d="M375 105q14-13 32-9a26 26 0 0 1 41-11q37-51 77-2q32-6 43 22ZM236 68q9-9 22-8q21-29 44-4q25-3 32 12Z"/>
+ <path stroke="#326880" d="M228 109q11-3 19 6 4-10 14-11m21-15q8-2 14 4 4-7 11-8m-45 45q7-3 13 3 3-7 10-8" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+ <path fill="#9dc4bd" d="M110 240Q230 171 280 181L322 166Q366 125 403 153T540 146V240"/>
+ <path fill="url(#a)" d="M0 240Q54 237 84 222C237 142 288 228 392 174Q499 108 540 130V240"/>
+ <path fill="url(#b)" d="M105 240Q218 194 292 205T407 201Q485 151 540 165V240"/>
+ <path fill="#205564" d="M350 240Q426 223 472 190L478 192L480 185L487 188Q526 157 540 170V240Z"/>
+ <path fill="#fff3a4" d="M280 240Q366 215 332 201Q300 193 343 184Q310 193 340 199Q386 212 316 240Z"/>
+</svg>

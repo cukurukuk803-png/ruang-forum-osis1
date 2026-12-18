@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 190" preserveAspectRatio="none">
+ <defs><linearGradient id="air" x2="0" y2="1"><stop stop-color="#398ead"/><stop offset=".17" stop-color="#4bb1c2"/><stop offset=".65" stop-color="#7ed9c8"/><stop offset="1" stop-color="#d2f2d9"/></linearGradient></defs>
+ <path fill="url(#air)" d="M0 0H800V127Q753 138 690 132T527 142T335 148T120 142T0 132Z"/>
+ <g fill="none" stroke="#fffef0" stroke-linecap="round">
+  <path stroke-width="5" d="M0 132Q45 129 120 142T335 148T527 142T690 132T800 127"/>
+  <path opacity=".68" stroke-width="2" stroke-dasharray="30 8 9 6 47 20 4 19" d="M0 105Q80 100 150 115T410 121T685 112T800 106M0 96Q115 98 213 113T580 105T800 90"/>
+  <path opacity=".48" stroke-width="1.5" stroke-dasharray="2 8 20 37 5 16 60 15 7 7" d="M0 55Q111 50 238 62T453 60T800 54M800 76Q727 68 580 79T300 80T0 70M0 38Q144 35 270 41T600 38T800 36M0 24Q200 22 405 27T800 21"/>
+  <path opacity=".6" stroke-dasharray="15 11 4 13 3 2 29 35" d="M0 4H800M800 10H0M0 15H800"/>
+  <path stroke="#fff3b8" stroke-width="3" stroke-dasharray="12 3 5 10 17 5" d="M546 4h55m-53 8h50m-63 9h82m-91 8h94m-68 10h49m-75 10h93m-93 15h76m-71 8h82m-56 13h50m-87 16h75"/>
+ </g>
+</svg>

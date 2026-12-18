@@ -8,9 +8,9 @@ function collageEl(){
   const grid=h('div',{class:'moments'})
   A.photos.hero.slice(0,4).forEach((p,i)=>{
     const frame=h('button',{class:'moment m'+i,'aria-label':'Perbesar foto '+(i+1)},
-      photo({src:assetUrl('foto',p.file),alt:p.alt,focal:p.focal,priority:false}))
+      photo({src:assetUrl('foto',p.file),alt:p.alt,focal:p.focal,defer:true}))
     frame.onclick=()=>{
-      const dialog=h('dialog',{class:'zoom-photo'},h('img',{src:assetUrl('foto',p.file.replace('.webp','.jpg')),alt:p.alt}),h('button',{class:'btn y'},'Tutup ×'))
+      const dialog=h('dialog',{class:'zoom-photo','aria-label':p.alt},h('img',{src:assetUrl('foto',p.file.replace('.webp','.jpg')),alt:p.alt}),h('button',{class:'btn y'},'Tutup ×'))
       dialog.onclick=()=>dialog.close()
       dialog.onclose=()=>dialog.remove()
       document.body.append(dialog);dialog.showModal()
@@ -19,7 +19,7 @@ function collageEl(){
   })
   const ornament=h('div',{class:'sketch','aria-hidden':'true'})
   ornament.innerHTML='<svg viewBox="0 0 500 500" fill="none" stroke-linecap="round"><ellipse cx="246" cy="240" rx="241" ry="146" transform="rotate(-36 246 240)" stroke="#2457e6" stroke-width="1.6" stroke-dasharray="5 8"/><path d="M70 113q-24-4-40 1m51-15L62 73m34 21 1-25M425 370l15 21m-1-31 25 6m-21-22 22-10" stroke="#2457e6" stroke-width="5"/><path d="M275 24q1 33 29 34-25 3-30 32-6-29-31-30 26-5 32-36M215 403q4 32 29 32-25 5-28 31-4-25-29-29 24-5 28-34" fill="#ffd84d"/></svg>'
-  grid.append(ornament,h('div',{class:'lantern','aria-hidden':'true'},h('img',{src:'/assets/asa.webp',alt:''})))
+  grid.append(ornament,h('div',{class:'lantern','aria-hidden':'true'},h('img',{'data-src':'/assets/asa.webp',alt:'',loading:'lazy'})))
   return grid
 }
 function heroSection(){
@@ -31,7 +31,7 @@ function heroSection(){
      h('span',{class:'coast-label'},'Siswa SMP Kota Mataram'),
      h('h1',{},h('span',{class:'hl'},'Merayakan kisah,'),' ',h('em',{class:'hl'},'merawat asa.')),
      h('p',{class:'hero-lede'},'Berbagi cerita dengan teman atau curhat privat ke OSIS. Kamu juga bisa memilih anonim.'),
-     h('div',{class:'hero-cta'},h('a',{class:'btn b lg',href:A.joinTo},'Mulai bercerita',ico('arrow')),
+     h('div',{class:'hero-cta'},h('a',{class:'btn b lg',href:me&&gateOk?'/chat':A.joinTo},'Mulai bercerita',ico('arrow')),
        h('a',{class:'read-forum',href:'/forum'},'Baca forum',ico('arrowUp')))))
 }
 
@@ -42,7 +42,7 @@ function newsSection(){
     h('div',{class:'wrap'},
       h('div',{class:'sec-head'},
         h('span',{class:'eyebrow'},'Kabar Sekolah'),
-        h('h2',{},'TERKINI DI SEKOLAH'),
+        h('h2',{},'Terkini di sekolah'),
         h('p',{},'Kabar kegiatan, keputusan OSIS, dan hal-hal penting yang perlu diketahui seluruh siswa.'),
         h('a',{class:'ln',href:'/berita'},'Semua berita',ico('arrow'))),
       body));
@@ -59,12 +59,7 @@ function newsSection(){
     const f=published[0],rest=published.slice(1);
     body.append(h('div',{class:'news-grid'},newsFeature(f),h('div',{class:'news-side'},...rest.slice(0,3).map(newsItem))));
     MOTION.stagger([...body.querySelectorAll('.news-feat,.news-item')],.09);
-  }).catch(()=>{
-    body.replaceChildren(emptyState({
-      icon:'news',
-      title:'Berita belum dapat dimuat',
-      text:'Terjadi kendala saat mengambil data berita. Coba muat ulang halaman ini sebentar lagi.'}));
-  });
+  }).catch(e=>body.replaceChildren(retryBlock(e)));
   return sec;
 }
 
@@ -78,14 +73,14 @@ function forumAgendaSection(){
         h('div',{},
           h('div',{class:'sec-head'},
             h('span',{class:'eyebrow'},'Dari Forum'),
-            h('h2',{},'SOROTAN FORUM'),
+            h('h2',{},'Sorotan forum'),
             h('p',{},'Suara siswa yang sedang mengalir di ruang obrolan publik. Baca, lalu sapa dengan cara yang kamu suka.'),
             h('a',{class:'ln',href:'/forum'},'Masuk ke forum',ico('arrow'))),
           fBody),
         h('div',{},
           h('div',{class:'sec-head'},
             h('span',{class:'eyebrow'},'Jadwal'),
-            h('h2',{},'AGENDA OSIS'),
+            h('h2',{},'Agenda OSIS'),
             h('p',{},'Kegiatan yang sudah dijadwalkan pengurus OSIS.')),
           aBody))));
 
@@ -101,12 +96,12 @@ function forumAgendaSection(){
     const[lead,...rest]=items;
     fBody.append(h('div',{class:'forum-grid'},forumLead(lead),...rest.map(forumCard)));
     MOTION.stagger([...fBody.querySelectorAll('.forum-lead,.forum-card')],.08);
-  });
+  }).catch(e=>fBody.replaceChildren(retryBlock(e)));
 
   CONTENT.agenda().then(({published})=>{
     aBody.replaceChildren(agendaList(published));
     MOTION.stagger([...aBody.querySelectorAll('.agenda li')],.06);
-  });
+  }).catch(e=>aBody.replaceChildren(retryBlock(e)));
   return sec;
 }
 
@@ -129,7 +124,16 @@ function landingHome(){
   document.title=A.brand.name+' — '+A.brand.tagline;
   const hero=heroSection();
   const news=h('section',{id:'berita'}),forum=h('section')
-  main.append(hero,storySection(),news,forum)
+  const story=storySection()
+  main.append(hero,story,news,forum)
+  // Avoid competing with the garden on a cold mobile connection.
+  const photos=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return
+    for(const img of story.querySelectorAll('[data-src]'))img.src=img.dataset.src
+    photos.disconnect()
+  },{rootMargin:'0px'})
+  photos.observe(story.querySelector('.moments'))
+  cleanup.push(()=>photos.disconnect())
   const sections=new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting&&entry.target.isConnected){
       sections.unobserve(entry.target)
@@ -143,14 +147,24 @@ function landingHome(){
 }
 function lightStory(main){
  const lantern=main.querySelector('.lantern'),story=main.querySelector('.story')
- if(MOTION.reduced())return
+ const preference=matchMedia('(prefers-reduced-motion:reduce)')
+ let stop
+ const sync=()=>{
+   stop?.()
+   stop=preference.matches?null:animateStory(main,lantern,story)
+ }
+ sync()
+ preference.addEventListener('change',sync)
+ cleanup.push(()=>{preference.removeEventListener('change',sync);stop?.()})
+}
+function animateStory(main,lantern,story){
  const small=matchMedia('(max-width: 799px)').matches
  const state={p:0},clamp=gsap.utils.clamp(0,1)
  let render,stopped=false
  const ctx=gsap.context(()=>{
-   const split=SplitText.create('.hero h1 .hl',{type:'words'})
-   gsap.from(split.words,{yPercent:45,opacity:0,duration:.68,stagger:.095,ease:'power3.out'})
-   gsap.from('.hero-lede,.hero-cta',{opacity:0,y:12,stagger:.09,delay:.28,duration:.54})
+   const split=SplitText.create('.hero h1 .hl',{type:'words',mask:'words'})
+   gsap.from(split.words,{yPercent:54,opacity:.38,duration:.48,stagger:.055,ease:'power3.out'})
+   gsap.from('.hero-lede,.hero-cta',{opacity:.35,y:9,stagger:.06,delay:.12,duration:.36})
    if(matchMedia('(hover:hover) and (pointer:fine)').matches){
      const cta=main.querySelector('.hero-cta a')
      const x=gsap.quickTo(cta,'x',{duration:.25}),y=gsap.quickTo(cta,'y',{duration:.25})
@@ -162,7 +176,7 @@ function lightStory(main){
  const startScroll=()=>{
    if(stopped||scrolling)return
    scrolling=gsap.context(()=>{
-   const pin=story.offsetHeight<innerHeight-80
+   const pin=story.offsetHeight<innerHeight-80&&!small
    if(!pin&&small)gsap.to('.moment img',{scale:1.09,scrollTrigger:{trigger:'.moments',start:'top center',end:'bottom center',scrub:true}})
    gsap.timeline({scrollTrigger:{trigger:story,start:pin?'center center':'top bottom',pin,scrub:true,end:pin?'+=55%':'bottom top',invalidateOnRefresh:true}})
     .to('.moments',{y:small?-18:-56,ease:'none'},0)
@@ -178,11 +192,11 @@ function lightStory(main){
  }
  if(scrollY)startScroll()
  addEventListener('scroll',startScroll,{once:true,passive:true})
- cleanup.push(()=>{removeEventListener('scroll',startScroll);scrolling?.revert()})
+
  const io=new IntersectionObserver(entries=>{
    if(!entries[0].isIntersecting||stopped)return
    io.disconnect()
-   if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)return
+   if(lightGraphics||navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)return
    const load=async()=>{
     if(stopped)return
     try{
@@ -196,5 +210,11 @@ function lightStory(main){
    load()
  },{rootMargin:'60px'})
  io.observe(lantern)
- cleanup.push(()=>{stopped=true;io.disconnect();render?.dispose();ctx.revert()})
+ return ()=>{
+   stopped=true;io.disconnect();render?.dispose()
+   removeEventListener('scroll',startScroll)
+   const cta=main.querySelector('.hero-cta a')
+   cta.onpointermove=cta.onpointerleave=null
+   scrolling?.revert();ctx.revert()
+ }
 }

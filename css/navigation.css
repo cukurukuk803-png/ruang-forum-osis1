@@ -62,7 +62,7 @@
  .expanded :is(.way-full,.rail-user span,.rail-switch span){opacity:1}
  .rail-extra{display:block;padding-block:9px;border-block:1px solid #ffffff28}
  .rail-user svg{color:var(--yellow)}
- .wayfinder a:hover{background:#ffffff24}
+@media(hover:hover) and (pointer:fine){ .wayfinder a:hover{background:#ffffff24}}
  .wayfinder a[aria-current]{background:none;color:var(--navy)}
  .rail-user[aria-current] svg{color:var(--navy)}
  .rail-user[aria-current]:before{content:'';position:absolute;inset:0;z-index:-1;background:white;border-radius:inherit}
@@ -75,7 +75,7 @@
 @media(prefers-reduced-motion:no-preference){
  .wayfinder{transition:width .35s var(--ease-soft),border-radius .35s}
  .wayfinder a,.wayfinder span,.wayfinder svg{transition:background-color .2s,transform .28s var(--ease-soft),opacity .24s,flex .3s,max-width .3s}
- .wayfinder a:hover svg{transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){ .wayfinder a:hover svg{transform:translateY(-2px)}}
  .wayfinder a:active svg{transform:scale(.86)}
  ::view-transition-group(tab-indicator),::view-transition-group(mobile-active){animation-duration:.35s;animation-timing-function:var(--ease-soft)}
 }

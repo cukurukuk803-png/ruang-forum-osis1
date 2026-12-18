@@ -5,9 +5,16 @@ const CLS_RE=/^(VII|VIII|IX|7|8|9)[ .\-]?[A-Za-z0-9]{1,4}$/i;
 
 async function api(path,body){
  try{
-  const response=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'X-Ruang':'1','X-Active':Date.now()-lastAct<10000?'1':'0','Content-Type':'application/json'},body:JSON.stringify(body)})
+  const response=await fetch('/api/'+path,{signal:AbortSignal.timeout(15000),method:body?'POST':'GET',headers:{'X-Ruang':'1','X-Active':Date.now()-lastAct<10000?'1':'0','Content-Type':'application/json'},body:JSON.stringify(body)})
   const data=await response.json()
-  if(!response.ok)throw new Error(data.message)
+  if(!response.ok){
+    if(data.message==='Sesi berakhir'&&authed()){
+      const to=isAdmin?'/login':'/signin'
+      me=null;isAdmin=gateOk=false;drafts.clear();go(to,true)
+      root.querySelector('.err').textContent='Sesi berakhir. Silakan masuk lagi.'
+    }
+    throw Object.assign(new Error(data.message),{status:response.status})
+  }
   return {data}
  }catch(error){return {error}}
 }
@@ -23,22 +30,26 @@ let me=null,isAdmin=false,gateOk=false,gateRow=false,cleanup=[];
 const authed=()=>!!(me||isAdmin);
 const home=()=>authed()?'/home':'/signin';
 const msg=e=>{const t=e?.message||'';
-  if(/fetch|network/i.test(t))return 'Koneksi gagal. Periksa internet lalu coba lagi.';
+  if(/fetch|network|timeout|timed out/i.test(t))return 'Koneksi gagal. Periksa internet lalu coba lagi.';
   if(/rate limit|429|terlalu cepat/i.test(t))return 'Terlalu banyak permintaan. Tunggu sekitar satu menit lalu coba lagi.';
+  if(/sesi berakhir/i.test(t))return 'Sesi berakhir. Silakan masuk lagi.';
   if(/poster belum selesai/i.test(t))return 'Selesaikan dulu poster wajib.';
   if(/unauthorized|jwt/i.test(t))return 'Sesi tidak valid. Muat ulang halaman lalu coba lagi.';
   return 'Terjadi kesalahan. Coba lagi.'+(DEBUG&&t?' ('+t+')':'')};
-const hm=d=>new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+const hm=d=>new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Makassar'})
+// Calendar fields in WITA, independent of the browser's local zone.
+const wita=d=>new Date(new Date(d).getTime()+8*3600000)
+const eventTime=d=>fmtDate(d)+' · '+hm(d)+' WITA'
 
 // ---------- Format tanggal Bahasa Indonesia ----------
 const MONTHS_ID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const DAYS_ID=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-const fmtDate=d=>{const x=new Date(d);if(isNaN(x))return '';
-  return x.getDate()+' '+MONTHS_ID[x.getMonth()]+' '+x.getFullYear()};
-const fmtDateFull=d=>{const x=new Date(d);if(isNaN(x))return '';
-  return DAYS_ID[x.getDay()]+', '+x.getDate()+' '+MONTHS_ID[x.getMonth()]+' '+x.getFullYear()};
-const fmtDay=d=>{const x=new Date(d);return isNaN(x)?'':String(x.getDate()).padStart(2,'0')};
-const fmtMon=d=>{const x=new Date(d);return isNaN(x)?'':'JAN FEB MAR APR MEI JUN JUL AGU SEP OKT NOV DES'.split(' ')[x.getMonth()]};
+const fmtDate=d=>{const x=wita(d);if(isNaN(x))return '';
+  return x.getUTCDate()+' '+MONTHS_ID[x.getUTCMonth()]+' '+x.getUTCFullYear()};
+const fmtDateFull=d=>{const x=wita(d);if(isNaN(x))return '';
+  return DAYS_ID[x.getUTCDay()]+', '+x.getUTCDate()+' '+MONTHS_ID[x.getUTCMonth()]+' '+x.getUTCFullYear()};
+const fmtDay=d=>{const x=wita(d);return isNaN(x)?'':String(x.getUTCDate()).padStart(2,'0')};
+const fmtMon=d=>{const x=wita(d);return isNaN(x)?'':'JAN FEB MAR APR MEI JUN JUL AGU SEP OKT NOV DES'.split(' ')[x.getUTCMonth()]};
 const timeAgo=d=>{const x=new Date(d);if(isNaN(x))return '';
   const s=Math.max(0,(Date.now()-x.getTime())/1000);
   if(s<60)return 'baru saja';
@@ -93,7 +104,7 @@ function photo(o={}){
   if(o.ratio)fig.style.aspectRatio=String(o.ratio).replace(/\s*\/\s*/,' / ');
   if(o.focal)fig.style.setProperty('--focal',o.focal);
   if(o.src){
-    const img=h('img',{src:o.src,alt:o.alt||'',loading:o.priority?'eager':'lazy',decoding:'async'});
+    const img=h('img',{[o.defer?'data-src':'src']:o.src,alt:o.alt||'',loading:o.priority?'eager':'lazy',decoding:'async'});
     img.setAttribute('fetchpriority',o.priority?'high':'auto');
     img.addEventListener('load',()=>fig.classList.add('is-loaded'));
     img.addEventListener('error',()=>{img.remove();fig.classList.add('is-empty')});
@@ -108,7 +119,7 @@ let sndOn=true;try{sndOn=localStorage.getItem('snd')!=='0'}catch{}
 // Web Audio: semua suara di-decode di awal, jadi putar-nya instan, bisa tumpang tindih, dan tidak diblokir autoplay setelah sentuhan pertama.
 const AC=window.AudioContext||window.webkitAudioContext,bufs={};let ctx=null;
 if(AC){try{ctx=new AC({latencyHint:'interactive'})}catch{ctx=null}}
-let prepared=false;function preloadAudio(){if(prepared)return;prepared=true;if(ctx)for(const k in A.snd)fetch(A.snd[k]).then(r=>r.arrayBuffer()).then(d=>new Promise((ok,no)=>ctx.decodeAudioData(d,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{});}
+let prepared=false;function preloadAudio(){if(prepared||!sndOn)return;prepared=true;if(ctx)for(const k in A.snd)fetch(A.snd[k]).then(r=>r.arrayBuffer()).then(d=>new Promise((ok,no)=>ctx.decodeAudioData(d,ok,no))).then(b=>{bufs[k]=b}).catch(()=>{});}
 const unlock=()=>{preloadAudio();if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})};
 ['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlock()});
@@ -130,7 +141,11 @@ function go(p,replace){
  const update=()=>{
    if(location.pathname+location.hash!==p)history[replace?'replaceState':'pushState'](null,'',p)
    route()
-   if(!p.includes('#'))scrollTo({top:0,behavior:'instant'})
+   const target=root.querySelector('main')
+   if(target&&!target.contains(document.activeElement)){
+     target.tabIndex=-1;target.focus({preventScroll:true})
+   }
+   if(!p.includes('#')||p.startsWith('/admin'))scrollTo({top:0,behavior:'instant'})
  }
  const animate=!replace&&!MOTION.reduced()&&!!document.querySelector('.wayfinder')&&!['/chat','/private'].includes(p)
  if(animate&&document.startViewTransition){document.startViewTransition(update);return}
@@ -138,9 +153,11 @@ function go(p,replace){
  if(animate)gsap.from(root.firstElementChild,{opacity:.45,duration:.2})
 }
 function route(){
-  cleanup.forEach(f=>f());cleanup=[];
+  MOTION.reset()
+  for(const dispose of cleanup.splice(0))dispose()
+  document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close())
   document.querySelectorAll('.viewer').forEach(v=>v.remove());
-  try{document.fullscreenElement&&document.exitFullscreen()}catch{}
+  try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch{}
   let p=location.pathname.replace(/\/+$/,'')||'/';
   if(p==='/index.html')p='/';
   if(p==='/signup')return go('/signin',true);
@@ -164,21 +181,33 @@ async function loadState(){
  const state=await read('state');for(const p of state.posters)A.posters[p.slot]=p.image; ({me,isAdmin,gateOk}=state);gateRow=!!me
 }
 async function boot(to){
- try{await loadState();to?go(to,true):route()}catch(e){fatal(e)}
+ try{
+   const publicLanding=!to&&location.pathname==='/'
+   if(publicLanding)route()
+   await loadState()
+   if(publicLanding){
+     const nav=root.querySelector('.site:has(.coast) .wayfinder')
+     if(nav&&authed()){
+       nav.replaceWith(siteNav('/'))
+       root.querySelector('.hero-cta a').href=me&&gateOk?'/chat':home()
+     }
+   }else to?go(to,true):route()
+ }catch(e){fatal(e)}
 }
 async function logout(to='/signin'){
- snd('out');const r=await api('logout',{});if(r.error)return fatal(r.error)
+ drafts.clear();snd('out');const r=await api('logout',{});if(r.error)return fatal(r.error)
  await boot(to)
 }
 async function startGate(){
  await loadState();go(gateOk?'/home':'/poster-wajib',true)
 }
-function fatal(e){console.error(e);
+function fatal(e){
+  for(const dispose of cleanup.splice(0))dispose()
   root.replaceChildren(h('div',{class:'center'},
     h('h1',{},'Terjadi kendala'),
     h('p',{},msg(e)),
-    h('small',{class:'dim'},DEBUG?'Detail: '+(e?.message||e)+(e?.code?' ['+e.code+']':''):'Tambahkan ?debug pada alamat untuk melihat detail.'),
-    h('div',{class:'row',class:'row-gap'},
+    h('small',{class:'dim'},DEBUG?String(e?.message||e):''),
+    h('div',{class:'row row-gap'},
       h('button',{class:'btn b',type:'button',onclick:()=>boot()},'Coba lagi'),
       h('a',{class:'btn g',href:'/'},'Kembali ke Beranda'))))}
 
@@ -191,7 +220,8 @@ setInterval(()=>{if(isAdmin&&CFG.adminIdleMin&&Date.now()-lastAct>CFG.adminIdleM
 function readable(text,limit=240){
   const value=String(text||'')
   if(value.length<=limit)return value
-  const excerpt=value.slice(0,limit).replace(/\s+\S*$/,'')+'…'
+  const cut=Array.from(value).slice(0,limit).join('')
+  const excerpt=(cut.replace(/\s+\S*$/,'').trimEnd()||cut)+'…'
   const copy=h('span',{class:'passage'},excerpt)
   const more=h('button',{type:'button',class:'read-more','aria-expanded':'false'},'Baca selengkapnya')
   more.onclick=()=>{
@@ -203,4 +233,25 @@ function readable(text,limit=240){
     if(!open&&copy.getBoundingClientRect().top<0)copy.scrollIntoView({block:'center'})
   }
   return h('span',{class:'long-copy'},copy,' ',more)
+}
+
+function retryBlock(error,retry=()=>route()){
+ return h('div',{class:'empty retry',role:'alert'},h('b',{},'Belum bisa dimuat'),
+   h('p',{},msg(error)),h('button',{class:'btn g',type:'button',onclick:retry},'Coba lagi'))
+}
+// On Android the keyboard may resize only the visual viewport.
+function fitConversation(){
+ const v=window.visualViewport,app=root.querySelector('.app')
+ if(!v||!app)return
+ const update=()=>{
+   if(v.scale!==1)return
+   app.style.setProperty('--screen',v.height+'px')
+   app.style.setProperty('--offset',v.offsetTop+'px')
+   app.classList.toggle('keyboard',innerHeight-v.height>105)
+ }
+ update()
+ for(const event of ['resize','scroll']){
+   v.addEventListener(event,update)
+   cleanup.push(()=>v.removeEventListener(event,update))
+ }
 }

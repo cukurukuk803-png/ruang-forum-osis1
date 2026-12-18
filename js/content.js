@@ -1,32 +1,23 @@
 'use strict';
 /* ==========================================================================
    Lapisan data konten — berita & agenda.
-   Sumber: tabel PostgreSQL (kalau sudah dibuat) dengan fallback berkas JSON statis.
+   Sumber: tabel PostgreSQL melalui API.
    Menambah berita TIDAK PERLU mengubah komponen UI.
    Status: 'draft' tidak pernah ditampilkan sebagai berita sungguhan.
    ========================================================================== */
 
 const CONTENT=(()=>{
-  const cache={news:null,agenda:null};
 
-  async function getJSON(url){
-    const r=await fetch(url,{headers:{accept:'application/json'}});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const t=await r.text();
-    try{return JSON.parse(t)}catch{throw new Error('JSON tidak valid')}
-  }
-
-  const arr=v=>Array.isArray(v)?v:(Array.isArray(v?.items)?v.items:(Array.isArray(v?.data)?v.data:[]));
 
   const normNews=(r,i)=>({
     id:String(r.id??('berita-'+(i+1))),
     slug:r.slug||slugify(r.title)||('berita-'+(i+1)),
     title:r.title||'',
     excerpt:r.excerpt||'',
-    body:Array.isArray(r.body)?r.body:(r.body?String(r.body).split(/\n{2,}/).filter(Boolean):[]),
+    body:Array.isArray(r.body)?r.body:(r.body?String(r.body).split(/\r?\n+/).filter(Boolean):[]),
     image:r.image||A.newsPhotos(i+1),
     publishedAt:r.publishedAt||r.published_at||null,
-    category:r.category||'Kegiatan',
+    category:r.category||'Berita',
     status:r.status||'published',
     source:r.source||'lokal'
   });
@@ -43,55 +34,17 @@ const CONTENT=(()=>{
     source:r.source||'lokal'
   });
 
-  async function fromTable(table,orderCol,asc=false){
-    return read(table)
+  async function news(){
+    return {published:(await read(A.news.table)).map(normNews)}
   }
-  async function news(opts={}){
-    let rows=[],from='lokal';
-    try{
-      rows=await fromTable(A.news.table,'published_at');
-      from='API';
-    }catch(e){
-      try{
-        const j=await getJSON(A.news.file);
-        rows=arr(j);from='lokal';
-      }catch(e2){rows=[]}
-    }
-    const all=rows.map(normNews);
-    const published=all.filter(n=>n.status==='published');
-    const drafts=all.filter(n=>n.status!=='published');
-    published.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));
-    const out={published,drafts,source:from};
-    cache.news=out;
-    return out;
+  async function agenda(){
+    return {published:(await read(A.agenda.table)).map(normEvent)}
   }
-
-  async function agenda(opts={}){
-    let rows=[],from='lokal';
-    try{
-      rows=await fromTable(A.agenda.table,'starts_at',true);
-      from='API';
-    }catch(e){
-      try{
-        const j=await getJSON(A.agenda.file);
-        rows=arr(j);from='lokal';
-      }catch(e2){rows=[]}
-    }
-    const all=rows.map(normEvent);
-    const published=all.filter(n=>n.status==='published');
-    const drafts=all.filter(n=>n.status!=='published');
-    published.sort((a,b)=>String(a.startsAt||'').localeCompare(String(b.startsAt||'')));
-    const out={published,drafts,source:from};
-    cache.agenda=out;
-    return out;
-  }
-
   async function newsBySlug(slug){
-    const{published,drafts}=await news();
-    return published.find(n=>n.slug===slug)||drafts.find(n=>n.slug===slug)||null;
+    const item=await read(A.news.table+'/'+encodeURIComponent(slug))
+    return item?normNews(item,0):null
   }
 
-  // Obrolan publik — data nyata dari tabel public_messages.
   const mapMsg=m=>({
     id:String(m.id),
     body:m.body,
@@ -101,7 +54,7 @@ const CONTENT=(()=>{
     createdAt:m.created_at
   });
   async function forumHighlights(limit=4){
-    try{return (await read('feed')).slice(0,limit).map(mapMsg)}catch{return []}
+    return (await read('feed')).slice(0,limit).map(mapMsg)
   }
-  return{news,agenda,newsBySlug,forumHighlights,getJSON};
+  return{news,agenda,newsBySlug,forumHighlights};
 })();

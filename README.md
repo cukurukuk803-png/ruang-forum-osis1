@@ -4,13 +4,15 @@
 
 [Login HP](docs/preview/login-390.png) · [Login desktop](docs/preview/login-1360.png) · [Login admin](docs/preview/admin-mobile.png)
 
+[Dashboard siswa](docs/preview/dashboard-390.png) · [Obrolan publik](docs/preview/chat-390.png) · [Kotak masuk admin](docs/preview/inbox-1366.png) · [Tampilan hemat](docs/preview/hemat-390.png)
+
 ![Beranda taman pantai](docs/preview/1360.png)
 
 Unduh Katalog.html dan buka dengan browser WebGL2 untuk memeriksa 22 model dan mengekspor GLB satu per satu. Tidak perlu Blender. Berkas Blender utama untuk taman dan lentera logam ada di art/Taman.blend.
 
 
 Aplikasi Node.js 22+ dan PostgreSQL untuk komunitas siswa SMP Kota Mataram.
-Sumber aktif berada di root repositori. ZIP awal, konfigurasi Netlify, folder supabase dan panduan lama di docs hanya arsip. Jangan menjalankan SQL lama pada database baru.
+Sumber aktif berada di root repositori. [Paket Android](site%20%281%29.zip) berisi aplikasi Node dengan index.html di root. [Catatan verifikasi dan pembuatan ZIP](docs/VERIFIKASI.md) mencakup prasyarat, perubahan rute, migrasi dan batas hasil uji. Konfigurasi Netlify, folder supabase dan panduan lama di docs hanya arsip. Jangan menjalankan SQL lama pada database baru.
 
 ## Deploy dari Android
 
