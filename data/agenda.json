@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "updatedAt": "2026-01-01",
+  "catatan": [
+    "Daftar agenda kegiatan statis. Dipakai hanya bila tabel Supabase 'events' belum dibuat.",
+    "status 'published' = tampil di landing page (section AGENDA OSIS) dan di /kegiatan.",
+    "status 'draft' = naskah persiapan; tidak pernah ditampilkan sebagai jadwal nyata.",
+    "Tanggal memakai format ISO: YYYY-MM-DD (jam opsional: YYYY-MM-DDTHH:MM:SS+07:00).",
+    "Jangan mengisi tanggal karangan. Agenda kosong akan menampilkan empty state yang dirancang rapi."
+  ],
+  "items": [
+    {
+      "id": "agenda-1",
+      "status": "draft",
+      "title": "Contoh agenda kegiatan — isi judul kegiatan nyata di berkas data/agenda.json",
+      "description": "Tulis keterangan singkat kegiatan: tempat, rangkaian acara, atau hal yang perlu dibawa siswa.",
+      "category": "Kegiatan",
+      "startsAt": null,
+      "endsAt": null,
+      "location": "",
+      "slug": "contoh-agenda-1"
+    },
+    {
+      "id": "agenda-2",
+      "status": "draft",
+      "title": "Contoh agenda kegiatan kedua — ganti judul dan tanggalnya",
+      "description": "Keterangan singkat untuk agenda kedua.",
+      "category": "Rapat",
+      "startsAt": null,
+      "endsAt": null,
+      "location": "",
+      "slug": "contoh-agenda-2"
+    }
+  ]
+}

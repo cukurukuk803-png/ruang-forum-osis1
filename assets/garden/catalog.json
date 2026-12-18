@@ -1,0 +1,251 @@
+{
+  "hurricane": {
+    "root": "Hook",
+    "parts": [
+      "Bail",
+      "Burner",
+      "Chimney",
+      "Dial",
+      "Dial.001",
+      "Dial.002",
+      "Diffuser",
+      "Guard",
+      "Guard.001",
+      "Hinge",
+      "Hinge.001",
+      "Reservoir",
+      "Rivet",
+      "Rivet.001",
+      "Trim",
+      "Trim.001",
+      "Trim.002",
+      "Trim.003",
+      "Trim.004",
+      "Trim.005",
+      "Vent",
+      "Vent.001",
+      "Vent.002",
+      "Vent.003",
+      "Vent.004",
+      "Vent.005",
+      "Vent.006",
+      "Vent.007",
+      "Vent.008",
+      "Vent.009",
+      "Vent.010",
+      "Vent.011",
+      "Vent.012",
+      "Vent.013"
+    ],
+    "triangles": 8456
+  },
+  "daisy": {
+    "root": "daisy",
+    "parts": [
+      "Disk",
+      "Petals",
+      "Stamens",
+      "Leaf",
+      "Leaf.001",
+      "Leaf.002",
+      "Leaf.003",
+      "Stem"
+    ],
+    "triangles": 1528
+  },
+  "stem": {
+    "root": "Stem",
+    "parts": [
+      "Stem"
+    ],
+    "triangles": 152
+  },
+  "leaf": {
+    "root": "Leaf",
+    "parts": [
+      "Leaf"
+    ],
+    "triangles": 56
+  },
+  "petals": {
+    "root": "Petals",
+    "parts": [
+      "Petals"
+    ],
+    "triangles": 952
+  },
+  "cosmos": {
+    "root": "cosmos",
+    "parts": [
+      "Disk.001",
+      "Petals.001",
+      "Stamens.001",
+      "Leaf.004",
+      "Leaf.005",
+      "Leaf.006",
+      "Leaf.007",
+      "Stem.001"
+    ],
+    "triangles": 1024
+  },
+  "sunflower": {
+    "root": "sunflower",
+    "parts": [
+      "Disk.002",
+      "InnerPetals",
+      "Petals.002",
+      "Stamens.002",
+      "Leaf.008",
+      "Leaf.009",
+      "Leaf.010",
+      "Leaf.011",
+      "Stem.002"
+    ],
+    "triangles": 2480
+  },
+  "poppy": {
+    "root": "poppy",
+    "parts": [
+      "Disk.003",
+      "Petals.003",
+      "Stamens.003",
+      "Leaf.012",
+      "Leaf.013",
+      "Leaf.014",
+      "Leaf.015",
+      "Stem.003"
+    ],
+    "triangles": 856
+  },
+  "plumeria": {
+    "root": "plumeria",
+    "parts": [
+      "Disk.004",
+      "Petals.004",
+      "Stamens.004",
+      "Leaf.016",
+      "Leaf.017",
+      "Leaf.018",
+      "Leaf.019",
+      "Stem.004"
+    ],
+    "triangles": 856
+  },
+  "cornflower": {
+    "root": "cornflower",
+    "parts": [
+      "Disk.005",
+      "InnerPetals.001",
+      "Petals.005",
+      "Stamens.005",
+      "Leaf.020",
+      "Leaf.021",
+      "Leaf.022",
+      "Leaf.023",
+      "Stem.005"
+    ],
+    "triangles": 1808
+  },
+  "tulip": {
+    "root": "tulip",
+    "parts": [
+      "Disk.006",
+      "InnerPetals.002",
+      "Petals.006",
+      "Stamens.006",
+      "Leaf.024",
+      "Leaf.025",
+      "Leaf.026",
+      "Leaf.027",
+      "Stem.006"
+    ],
+    "triangles": 1248
+  },
+  "grass": {
+    "root": "Grass",
+    "parts": [
+      "Blade",
+      "Blade.001",
+      "Blade.002",
+      "Blade.003",
+      "Blade.004",
+      "Blade.005",
+      "Blade.006",
+      "Blade.007",
+      "Blade.008",
+      "Blade.009",
+      "Blade.010",
+      "Blade.011",
+      "Blade.012",
+      "Blade.013",
+      "Blade.014",
+      "Blade.015",
+      "Blade.016",
+      "Blade.017",
+      "Blade.018",
+      "Blade.019",
+      "Blade.020",
+      "Blade.021",
+      "Blade.022",
+      "Blade.023",
+      "Blade.024",
+      "Blade.025"
+    ],
+    "triangles": 1456
+  },
+  "soil": {
+    "root": "Soil",
+    "parts": [
+      "Soil"
+    ],
+    "triangles": 1512
+  },
+  "beach": {
+    "root": "Beach",
+    "parts": [
+      "Beach"
+    ],
+    "triangles": 2464
+  },
+  "ocean": {
+    "root": "Ocean",
+    "parts": [
+      "Ocean"
+    ],
+    "triangles": 10304
+  },
+  "foam": {
+    "root": "Foam",
+    "parts": [
+      "Foam"
+    ],
+    "triangles": 800
+  },
+  "sky": {
+    "root": "Sky",
+    "parts": [
+      "Sky"
+    ],
+    "triangles": 960
+  },
+  "sun": {
+    "root": "Sun",
+    "parts": [
+      "Sun"
+    ],
+    "triangles": 960
+  },
+  "cloud": {
+    "root": "Cloud",
+    "parts": [
+      "Vapour",
+      "Vapour.001",
+      "Vapour.002",
+      "Vapour.003",
+      "Vapour.004",
+      "Vapour.005",
+      "Vapour.006"
+    ],
+    "triangles": 1568
+  }
+}

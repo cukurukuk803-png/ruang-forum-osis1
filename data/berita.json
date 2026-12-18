@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "updatedAt": "2026-01-01",
+  "catatan": [
+    "Daftar berita statis. Dipakai hanya bila tabel Supabase 'news_posts' belum dibuat.",
+    "status 'published' = tampil sebagai berita sungguhan di landing page, /berita, dan /berita/<slug>.",
+    "status 'draft' = naskah persiapan; tidak pernah ditampilkan sebagai berita sungguhan.",
+    "Ganti nama berkas gambar: berita 1.jpg, berita 2.jpg, dan seterusnya (bagian 'image').",
+    "Setelah mengedit berkas ini, deploy ulang (git push atau deploy manual Netlify)."
+  ],
+  "items": [
+    {
+      "id": "berita-1",
+      "status": "draft",
+      "title": "Contoh naskah berita 1 — ganti judul di berkas data/berita.json",
+      "excerpt": "Tulis satu atau dua kalimat yang menjelaskan inti kabar untuk pembaca.",
+      "image": "/assets/berita/berita%201.jpg",
+      "publishedAt": null,
+      "category": "Kegiatan",
+      "slug": "contoh-naskah-berita-1",
+      "body": [
+        "Tulis paragraf pembuka berita di sini. Satu paragraf sudah cukup untuk berita singkat.",
+        "## Subjudul opsional",
+        "- Poin pertama",
+        "- Poin kedua",
+        "> Kutipan singkat yang layak dibaca."
+      ]
+    },
+    {
+      "id": "berita-2",
+      "status": "draft",
+      "title": "Contoh naskah berita 2 — ganti judul di berkas data/berita.json",
+      "excerpt": "Ringkasan singkat berita kedua.",
+      "image": "/assets/berita/berita%202.jpg",
+      "publishedAt": null,
+      "category": "Pengumuman",
+      "slug": "contoh-naskah-berita-2",
+      "body": [
+        "Isi berita kedua ditulis di sini.",
+        "Satu atau dua paragraf sudah cukup untuk berita singkat."
+      ]
+    },
+    {
+      "id": "berita-3",
+      "status": "draft",
+      "title": "Contoh naskah berita 3 — ganti judul di berkas data/berita.json",
+      "excerpt": "Ringkasan singkat berita ketiga.",
+      "image": "/assets/berita/berita%203.jpg",
+      "publishedAt": null,
+      "category": "Prestasi",
+      "slug": "contoh-naskah-berita-3",
+      "body": [
+        "Isi berita ketiga ditulis di sini.",
+        "Tambahkan foto utama di atas judul bila berita ini perlu gambar sampul.",
+        "Baris terakhir berita."
+      ]
+    }
+  ]
+}

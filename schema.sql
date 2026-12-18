@@ -1,0 +1,11 @@
+create table if not exists profiles(id uuid primary key default gen_random_uuid(), name text not null,cls text not null,is_anon boolean not null, active_at timestamptz default now());
+create table if not exists admin_users(id uuid primary key default gen_random_uuid(),email text unique not null,hash text not null);
+create table if not exists sessions(token text primary key,student uuid references profiles,admin_id uuid references admin_users,expires timestamptz not null,check(num_nonnulls(student,admin_id)=1));
+create table if not exists gate_status(student uuid primary key references profiles,started timestamptz default now(),ok boolean default false);
+create table if not exists messages_public(id serial primary key,student uuid references profiles,author_name text,author_class text,is_anon boolean,body text not null,created_at timestamptz default now());
+create table if not exists conversations(id uuid primary key default gen_random_uuid(),student uuid unique references profiles);
+create table if not exists messages_private(id serial primary key,conv_id uuid references conversations,from_admin boolean not null,body text not null,created_at timestamptz default now(),seen boolean default false);
+create index if not exists by_conversation on messages_private(conv_id,id);
+create table if not exists news_posts(id serial primary key,slug text unique not null,title text not null,excerpt text,body text,image text,category text,published_at timestamptz default now(),status text default 'draft');
+create table if not exists events(id serial primary key,title text not null,description text,location text,category text,starts_at timestamptz not null,ends_at timestamptz,status text default 'draft');
+create table if not exists posters(slot int primary key check(slot between 0 and 7),image text not null);
