@@ -16,62 +16,35 @@ const brandLockup=(cls)=>{
   return box;
 };
 
-// ---------- Navbar ----------
-function siteNav(active){
-  const links=A.nav.map(n=>h('a',{href:n.to,...(n.to===active?{'aria-current':'page'}:{})},n.label));
-  const burger=h('button',{class:'nav-burger',type:'button','aria-label':'Buka menu','aria-expanded':'false','aria-controls':'nav-panel'},
-    ico('menu','ic-menu'),ico('close','ic-close'));
-  const cta=h('a',{class:'btn y nav-cta',href:A.joinTo},'Masuk');
-
-  const panel=h('div',{class:'nav-panel',id:'nav-panel',role:'dialog','aria-modal':'true','aria-label':'Menu navigasi'},
-    h('div',{class:'nav-panel__backdrop',onclick:closeMenu}),
-    h('div',{class:'nav-panel__sheet'},
-      h('div',{class:'nav-panel__top'},brandLockup(),
-        h('button',{class:'nav-panel__close',type:'button','aria-label':'Tutup menu',onclick:closeMenu},ico('close'))),
-      h('nav',{},...A.nav.map(n=>h('a',{href:n.to,...(n.to===active?{'aria-current':'page'}:{})},n.label,ico('arrowUp')))),
-      h('div',{class:'nav-panel__cta'},
-        h('a',{class:'btn y lg wide',href:A.joinTo},'Masuk'),
-        h('a',{class:'btn g lg wide',href:'/signin'},'Sudah punya akun? Masuk'))));
-
-  const nav=h('header',{class:'site-nav'},
-    h('div',{class:'nav-in'},brandLockup(),h('nav',{class:'nav-links','aria-label':'Navigasi utama'},...links),cta,burger));
-  nav.append(panel);
-
-  burger.addEventListener('click',()=>panel.classList.contains('open')?closeMenu():openMenu());
-  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-
-  let lastFocus=null;
-  function openMenu(){
-    lastFocus=document.activeElement;
-    panel.classList.add('open');
-    burger.setAttribute('aria-expanded','true');
-    burger.setAttribute('aria-label','Tutup menu');
-    document.body.classList.add('is-locked');
-    const first=panel.querySelector('.nav-panel__close');
-    if(first)first.focus();
-    panel.addEventListener('keydown',onPanelKey);
-  }
-  function closeMenu(){
-    if(!panel.classList.contains('open'))return;
-    panel.classList.remove('open');
-    burger.setAttribute('aria-expanded','false');
-    burger.setAttribute('aria-label','Buka menu');
-    document.body.classList.remove('is-locked');
-    panel.removeEventListener('keydown',onPanelKey);
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
-  }
-  function onPanelKey(e){
-    if(e.key==='Escape'){e.preventDefault();closeMenu();return}
-    if(e.key!=='Tab')return;
-    const f=[...panel.querySelectorAll('a[href],button:not([disabled])')].filter(x=>x.offsetParent!==null);
-    if(!f.length)return;
-    const first=f[0],last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-  }
-  cleanup.push(()=>{document.body.classList.remove('is-locked');panel.removeEventListener('keydown',onPanelKey)});
-  nav._closeMenu=closeMenu;
-  return nav;
+// Navigasi bersama untuk halaman publik dan ruang pengguna.
+let sidebarOpen=false
+function siteNav(active,items){
+ const menu=items||A.nav.map(({to,label},i)=>[to,['house','chat','calendar','news','users'][i],label])
+ const names={'/':'Beranda','/forum':'Forum','/kegiatan':'Agenda','/berita':'Berita','/profil-osis':'OSIS','/posters':'Poster','/home':'Utama','/private':'Privat','/chat':'Publik','/ai':'AI','/admin':'Admin'}
+ const account=authed()?(items?'/profile':'/home'):'/signin'
+ const accountLabel=authed()?(items?'Profil saya':'Dashboard'):'Masuk'
+ const tab=([href,key,label])=>h('a',{href,class:'way','aria-label':label,title:label,
+    ...(href===active?{'aria-current':'page'}:{})},ico(key),
+    h('span',{class:'way-full'},label),h('span',{class:'way-short'},names[href]))
+ const toggle=h('button',{type:'button',class:'rail-switch','aria-expanded':'false','aria-label':'Perluas navigasi'},brandMark(),h('span',{},A.brand.name),ico('arrow','fold'))
+ const profile=h('a',{href:account,class:'rail-user','aria-label':accountLabel,title:accountLabel,
+    ...(active===account?{'aria-current':'page'}:{})},ico('user'),h('span',{},accountLabel))
+ const extra=items?['/','house','Beranda situs']:['/posters','poster','Galeri poster']
+ const nav=h('nav',{class:'wayfinder','aria-label':items?'Navigasi aplikasi':'Navigasi utama'},
+   toggle,h('div',{class:'way-list'},...menu.map(tab)),h('div',{class:'rail-extra'},tab(extra)),profile)
+ const expand=open=>{
+   sidebarOpen=open
+   nav.classList.toggle('expanded',open)
+   toggle.setAttribute('aria-expanded',String(open))
+   toggle.setAttribute('aria-label',open?'Ciutkan navigasi':'Perluas navigasi')
+ }
+ expand(sidebarOpen)
+ toggle.onclick=()=>expand(!nav.classList.contains('expanded'))
+ nav.onkeydown=e=>{if(e.key==='Escape'){expand(false);toggle.focus()}}
+ const outside=e=>{if(!nav.contains(e.target))expand(false)}
+ document.addEventListener('pointerdown',outside)
+ cleanup.push(()=>document.removeEventListener('pointerdown',outside))
+ return nav
 }
 
 // ---------- Footer ----------
@@ -92,10 +65,9 @@ function siteFooter(){
 
 // ---------- Shell halaman publik ----------
 function publicShell(o={}){
-  const nav=siteNav(o.active||'');
+  const nav=siteNav(o.active||location.pathname);
   const main=h('main',{id:'main'});
   root.replaceChildren(h('div',{class:'site'},nav,main,o.noFooter?null:siteFooter()));
-  if(!MOTION.reduced()){const ctx=gsap.context(()=>gsap.fromTo(nav,{backgroundColor:'rgba(255,249,236,0)',backdropFilter:'blur(0px)'},{backgroundColor:'rgba(255,249,236,.97)',backdropFilter:'blur(10px)',ease:'none',scrollTrigger:{start:0,end:125,scrub:true}}));cleanup.push(()=>ctx.revert())}
   return{main,nav};
 }
 
@@ -195,8 +167,8 @@ function initLinkInterception(){
     if(url.origin!==location.origin)return;
     e.preventDefault();
     const p=url.pathname+url.search+url.hash;
-    if(url.pathname===location.pathname&&!url.search&&!url.hash){closeOpenPanels();return}
-    closeOpenPanels();
+    if(url.pathname===location.pathname&&!url.search&&!url.hash){return}
+
     go(url.pathname);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(url.hash){const t=document.getElementById(url.hash.slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -204,15 +176,6 @@ function initLinkInterception(){
     }));
   });
 }
-const closeOpenPanels=()=>{
-  document.querySelectorAll('.nav-panel.open').forEach(p=>{
-    p.classList.remove('open');
-    document.body.classList.remove('is-locked');
-    const b=document.querySelector('.nav-burger');
-    if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu')}
-  });
-};
-
 // ---------- Dispatcher rute publik ----------
 function renderPublicRoute(p){
   const slug=p.startsWith('/berita/')?decodeURIComponent(p.slice(8).replace(/\/+$/,'')):null;

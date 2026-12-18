@@ -14,3 +14,7 @@ Lanjutkan pengembangan website resmi Ruang Forum OSIS, ruang cerita, curhat dan 
 - /home menampilkan sapaan, agenda terdekat, berita, empat pintasan dan badge privat untuk siswa. Admin melihat count-up percakapan, lima pengirim terbaru, statistik dan pengelolaan poster, berita, agenda. Chat publik di /chat.
 - Backend Express mengganti Supabase dengan PostgreSQL, sesi aman, otorisasi per percakapan, profil tanpa password dan lockout admin lima kegagalan. Jangan menebak kredensial produksi, mempublikasikan database atau menyalin riwayat privat sebelum memverifikasi identitas. Server membuat tabel saat start. Koneksi hosting nyata masih harus dikonfirmasi.
 - Simpan source, aset, prompt, hasil riset, media referensi dan dokumentasi di GitHub. Verifikasi ulang pengujian browser dan privasi sebelum deploy. Jangan sertakan nilai rahasia atau data percakapan.
+
+## Navigasi responsif
+
+Mulai 900 px gunakan sidebar kiri yang bisa diperluas lewat tombol logo. Di bawah 900 px gunakan navbar kaca mengambang di bawah layar dengan label pada tab aktif dan akses akun terpisah. Pertahankan perilaku ini di halaman publik dan aplikasi. Referensi gerakan ada di references/ssstik.io_1797578816912.mp4 dan references/ssstik.io_1797578875995.mp4.

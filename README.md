@@ -1,6 +1,6 @@
 # Ruang Forum OSIS · Taman di tepi pantai
 
-[Pratinjau HP](docs/preview/390.png) · [Desktop](docs/preview/1360.png) · [Katalog 3D offline](art/Katalog.html) · [Panduan aset](docs/ASET-3D.md) · [Prompt Codex CLI](docs/PROMPT-CODEX.md) · [Riset](docs/RISET.md)
+[Pratinjau HP](docs/preview/390.png) · [Desktop](docs/preview/1360.png) · [Sidebar terbuka](docs/preview/sidebar.png) · [Katalog 3D offline](art/Katalog.html) · [Panduan aset](docs/ASET-3D.md) · [Prompt Codex CLI](docs/PROMPT-CODEX.md) · [Riset](docs/RISET.md)
 
 ![Beranda taman pantai](docs/preview/1360.png)
 

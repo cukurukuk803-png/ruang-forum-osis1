@@ -414,9 +414,6 @@
   .news-list-2{grid-template-columns:repeat(2,1fr)}
 }
 @media(min-width:1024px){
-  .nav-links{display:flex}
-  .nav-cta{display:inline-flex}
-  .nav-burger{display:none}
   .split-sec{grid-template-columns:1.15fr .85fr}
   .story{grid-template-columns:.9fr 1.1fr}
   .news-grid{grid-template-columns:1.42fr .9fr;align-items:start}
@@ -463,8 +460,7 @@
 }
 
 /* Ruang yang Menyala */
-.site,.site-nav,.app,.auth,.auth-main{background:var(--cream)}
-.site-nav{transition:none;border:none}
+.site,.app,.auth,.auth-main{background:var(--cream)}
 .hero{overflow:visible;isolation:auto}
 .hero:before,.hero:after{display:none}
 .hero-in{align-items:center;z-index:auto;gap:2%;padding-block:clamp(42px,6vw,90px)}
@@ -502,8 +498,6 @@
  .hero-lede{order:3;text-align:center;margin:0;font-size:15px}
  .hero .hero-cta{order:4;justify-content:center;margin:0;gap:8px}
  .hero .hero-cta .btn{font-size:14px;padding:0 15px;min-height:48px}
- .appnav{overflow:auto;margin-inline:4px}
- .appnav button{padding:0 3px;font-size:10px}
 }
 .auth .auth-aside{background:var(--cream-200);color:var(--navy)}
 .auth .auth-aside:before,.auth .auth-aside:after{display:none}

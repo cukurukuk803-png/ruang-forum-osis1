@@ -1,8 +1,6 @@
 /* A clear horizon through the middle leaves room for the reading column. */
 .site:has(.coast){background:linear-gradient(#fff9ec,#fff4de 20%,#fff9ec)}
-.site:has(.coast) .site-nav{background:#fff9ec}
 .site:has(.coast) .brand-mark{border-radius:50%}
-.nav-cta.btn{border-radius:50px;color:#fff;background:var(--navy);border:0;box-shadow:none}
 .coast{
   --sea:29.5%;height:clamp(730px,calc(100svh - var(--nav-h)),1100px);
   background:linear-gradient(#a6defa,#d0effb 29%,#fff9e9 65%,#ffe6b3 71%,#56b9cc 71.1%,#ffdaa5);

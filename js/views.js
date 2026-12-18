@@ -3,13 +3,9 @@ const bar=(t,s)=>h('div',{class:'bar'},h('h1',{},t),h('p',{},s));
 
 function shell(fn){
   const p=location.pathname.replace(/\/+$/,'');
-  const items=me?[['/home','public','Beranda'],['/chat','chat','Publik'],['/private','private','Privat'],['/ai','ai','AI'],['/posters','poster','Poster'],['/profile','profile','Profil'],...(isAdmin?[['/admin','admin','Admin']]:[])]
-                :[['/home','public','Beranda'],['/admin','admin','Admin'],['/posters','poster','Poster'],['/profile','profile','Profil']];
-  const nav=h('nav',{class:'appnav','aria-label':'Navigasi aplikasi'},
-    h('a',{class:'appnav-brand',href:'/',title:'Kembali ke beranda situs'},
-      h('span',{class:'brand-mark'},brandMark()),
-      h('span',{class:'appnav-brand-txt'},A.brand.name)),
-    ...items.map(([to,k,l])=>h('button',{type:'button',...(p===to?{'aria-current':'page'}:{}),onclick:()=>go(to)},ico(k),h('span',{},l))));
+  const items=me?[['/home','dashboard','Dashboard'],['/chat','chat','Obrolan publik'],['/private','private','Pesan privat'],['/ai','ai','FicTur AI'],['/posters','poster','Poster']]
+                :[['/home','dashboard','Dashboard'],['/admin','admin','Admin'],['/posters','poster','Poster']]
+  const nav=siteNav(p,items)
   const main=h('main');
   root.replaceChildren(h('div',{class:'app'},nav,main));
   Promise.resolve(fn(main)).catch(()=>main.append(h("p",{class:"err"},"Gagal memuat data. Muat ulang halaman.")));

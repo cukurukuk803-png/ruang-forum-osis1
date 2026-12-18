@@ -7,7 +7,7 @@
 const MOTION=(()=>{
   const rm=matchMedia('(prefers-reduced-motion: reduce)');
   const reduced=()=>rm.matches;
-  let io=null, safety=0, scrolled=false, rafId=0;
+  let io=null, safety=0;
 
   // Hanya aktifkan mode "hide lalu reveal" bila animasi diizinkan.
   // Bila JS gagal dimuat, class ini tidak pernah ada → konten langsung terlihat.
@@ -67,19 +67,6 @@ const MOTION=(()=>{
     requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('hero-ready')));
   }
 
-  // Navbar berubah menjadi semi transparan saat halaman digulir.
-  function navScroll(nav){
-    if(!nav)return;
-    const apply=()=>{
-      const y=window.scrollY||document.documentElement.scrollTop||0;
-      const on=y>10;
-      if(on!==scrolled){scrolled=on;nav.classList.toggle('is-scrolled',on)}
-      rafId=0;
-    };
-    addEventListener('scroll',()=>{if(!rafId)rafId=requestAnimationFrame(apply)},{passive:true});
-    apply();
-  }
-
   // Parallax sangat ringan pada kolase (desktop saja).
   function parallax(root){
     if(reduced()||innerWidth<1024||!('IntersectionObserver' in window))return;
@@ -114,5 +101,5 @@ const MOTION=(()=>{
 
   addEventListener('resize',()=>{if(innerWidth<1024)document.querySelectorAll('[data-par]').forEach(e=>e.style.transform='')} ,{passive:true});
 
-  return{init,reveal,stagger,heroIn,navScroll,parallax,bgVideo,reduced};
+  return{init,reveal,stagger,heroIn,parallax,bgVideo,reduced};
 })();

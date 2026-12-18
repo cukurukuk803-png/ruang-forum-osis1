@@ -52,6 +52,8 @@ const slugify=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\
 
 // ---------- Ikon SVG (garis, tanpa emoji) ----------
 const IC={
+  house:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+  dashboard:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   arrowUp:'<path d="M7 17 17 7M9 7h8v8"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -130,7 +132,7 @@ function go(p,replace){
    route()
    if(!p.includes('#'))scrollTo({top:0,behavior:'instant'})
  }
- const animate=!replace&&!MOTION.reduced()&&isPublicPath(location.pathname)&&p!=='/forum'
+ const animate=!replace&&!MOTION.reduced()&&!!document.querySelector('.wayfinder')&&!['/chat','/private'].includes(p)
  if(animate&&document.startViewTransition){document.startViewTransition(update);return}
  update()
  if(animate)gsap.from(root.firstElementChild,{opacity:.45,duration:.2})
