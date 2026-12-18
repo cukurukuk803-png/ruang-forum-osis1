@@ -23,3 +23,17 @@ for(const path of [folder,'assets/']){
 }
 assert.equal(total,22)
 console.log('PASS',total,'GLB files and embedded copies')
+for(const name of ['cumulus','gull','hills']){
+ const base='assets/sky/'+name
+ const bytes=readFileSync(base+'.glb')
+ assert.equal(bytes.toString('ascii',0,4),'glTF')
+ assert.equal(bytes.readUInt32LE(8),bytes.length)
+ assert(bytes.length<2*1024*1024)
+ const data=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
+ assert(data.meshes.length && !data.buffers.some(b=>b.uri))
+ if(name==='gull')for(const side of [-1,1]){
+   assert.equal(data.nodes.filter(n=>Math.sign(n.translation?.[0])===side).length,3)
+ }
+ assert.equal(readFileSync(base+'.webp').toString('ascii',8,12),'WEBP')
+}
+console.log('PASS Blender sky meshes, wing pivots and mobile renders')

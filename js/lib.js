@@ -148,7 +148,14 @@ function go(p,replace){
    if(!p.includes('#')||p.startsWith('/admin'))scrollTo({top:0,behavior:'instant'})
  }
  const animate=!replace&&!MOTION.reduced()&&!!document.querySelector('.wayfinder')&&!['/chat','/private'].includes(p)
- if(animate&&document.startViewTransition){document.startViewTransition(update);return}
+ if(animate&&document.startViewTransition){
+   // Rapid navigation cancels the old transition, but its DOM update still runs.
+   const transition=document.startViewTransition(update)
+   transition.ready.catch(error=>{
+     if(error.name!=='AbortError')console.error(error)
+   })
+   return
+ }
  update()
  if(animate)gsap.from(root.firstElementChild,{opacity:.45,duration:.2})
 }

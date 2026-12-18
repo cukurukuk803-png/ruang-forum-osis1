@@ -51,7 +51,9 @@ try{
      await shot('poster-wajib')
      await click('.vscroll img')
      assert(await at('.vscroll img.zoom').count())
-     await click('.vscroll img')
+     assert.equal(await at('.zoom-key').textContent(),'1×')
+     await click('.zoom-key')
+     assert.equal(await at('.vscroll img').getAttribute('aria-pressed'),'false')
      await page.keyboard.press('Escape')
      assert(await at('.viewer').count())
    }
@@ -64,6 +66,13 @@ try{
  console.log('PASS student, validation, tabs, zoom, eight timed posters, dashboard')
  await visit('/chat')
  await at('.msgs .empty b').waitFor()
+ assert.equal(await page.locator('.flight canvas').count(),0)
+ if(process.env.QA_WEBGL){
+   await page.emulateMedia({reducedMotion:'no-preference'})
+   await at('.flight canvas').waitFor()
+   await page.emulateMedia({reducedMotion:'reduce'})
+   await at('.flight canvas').waitFor({state:'detached'})
+ }
  const text='<img src=x>\n\n🌿 https://example.invalid/'+ 'x'.repeat(960)
  await fill('textarea',text)
  await page.context().setOffline(true)

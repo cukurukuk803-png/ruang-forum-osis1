@@ -5,7 +5,7 @@
    ========================================================================== */
 
 function pageTop(o){
-  return h('section',{class:'page-top'},
+  return h('section',{class:'page-top'},skyScene(),
     h('div',{class:'wrap'},
       h('nav',{class:'crumbs','aria-label':'Remah roti'},
         h('a',{href:'/'},'Beranda'),h('span',{class:'dotsep'}),
@@ -78,7 +78,7 @@ function newsDetailPage(slug){
     if(!body.isConnected)return
     if(!n){
       document.title='Berita tidak ditemukan · '+A.brand.name;
-      body.replaceChildren(h('section',{class:'page-top'},
+      body.replaceChildren(h('section',{class:'page-top'},skyScene(),
         h('div',{class:'wrap'},
           h('nav',{class:'crumbs','aria-label':'Remah roti'},h('a',{href:'/berita'},'Berita Sekolah'),h('span',{class:'dotsep'}),h('span',{},'Tidak ditemukan')),
           h('h1',{},'Berita tidak ditemukan'),
@@ -150,10 +150,7 @@ function eventsPage(){
     }
   }).catch(e=>ag.replaceChildren(retryBlock(e)));
 
-  posters.append(h('div',{class:'pgrid'},...A.posters.map((p,k)=>
-    h('button',{type:'button',class:'pth','aria-label':'Buka poster '+(k+1),
-      onclick:()=>document.body.append(viewer({required:false,start:k}))},
-      h('img',{src:p,alt:'Poster edukasi OSIS nomor '+(k+1),loading:'lazy'})))));
+  posters.append(h('div',{class:'pgrid'},...A.posters.map(posterCard)));
   MOTION.reveal(main);
 }
 
@@ -162,14 +159,10 @@ function postersPage(){
   const{main}=publicShell({active:'/posters'});
   document.title='Poster Edukasi · '+A.brand.name;
   main.append(pageTop({crumb:'Poster Edukasi',eyebrow:'Galeri',title:'Poster edukasi',
-    text:'Ketuk poster untuk melihat layar penuh. Ketuk lagi gambarnya untuk memperbesar.'}));
+    text:'Pilih topik yang kamu butuhkan. Ketuk bagian poster yang ingin kamu baca lebih dekat.'}));
   main.append(h('section',{class:'sec',style:'padding-top:22px'},
     h('div',{class:'wrap'},
-      h('div',{class:'pgrid'},...A.posters.map((p,k)=>
-        h('button',{type:'button',class:'pth','aria-label':'Buka poster '+(k+1),
-          onclick:()=>document.body.append(viewer({required:false,start:k}))},
-          h('img',{src:p,alt:'Poster edukasi OSIS nomor '+(k+1),loading:'lazy'}))
-      ))
+      h('div',{class:'pgrid'},...A.posters.map(posterCard))
     )
   ));
   MOTION.reveal(main);

@@ -1,0 +1,164 @@
+/* Painted light and depth planes shared by the inland and sky routes */
+.daylight{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.daylight i,.flight{position:absolute;display:block}
+.orb{right:14%;top:10%;width:clamp(68px,9vw,140px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fffde0,#ffdd72);box-shadow:0 0 30px 15px #fff6b680,0 0 98px 46px #fff3b999}
+.mist{width:clamp(270px,41vw,900px);aspect-ratio:7/3;background:url(/assets/sky/cumulus.webp) center/contain no-repeat;top:14%;left:-12%;translate:var(--wind,0px) 0;transition:translate 1.6s ease-out}
+.mist.east{left:auto;right:-9%;top:53%;scale:-1 1;translate:calc(-1 * var(--wind,0px)) 0}
+.flight{width:clamp(120px,17vw,320px);height:84px;left:57%;top:24%;rotate:-9deg}
+.flight i{width:38%;aspect-ratio:320/88;background:url(/assets/sky/gull.webp) center/contain no-repeat;filter:drop-shadow(0 2px 2px #3257812e)}
+.flight i:nth-child(2){left:43%;top:37%;width:28%;rotate:16deg}
+.flight i:nth-child(3){left:72%;top:-5%;width:19%;rotate:9deg}
+@media(prefers-reduced-motion:no-preference){
+ .mist{animation:sail 21s ease-in-out infinite alternate}
+ .mist.east{animation-duration:29s;animation-delay:-14s}
+ .flight{animation:soaring 15s ease-in-out infinite alternate}
+ .flight i{animation:bank 3s ease-in-out infinite alternate}
+ .flight i:nth-child(2){animation-delay:-1.7s}
+ .flight i:nth-child(3){animation-delay:-.7s}
+ .orb{animation:halo 6s ease-in-out infinite alternate}
+}
+@keyframes sail{to{transform:translate3d(18%,6%,0)}}
+@keyframes soaring{to{transform:translate(-68%,18%) rotate(13deg)}}
+@keyframes bank{50%{transform:translateY(-7px) rotate(9deg)}100%{transform:scaleY(.65) rotate(-7deg)}}
+@keyframes halo{to{transform:scale(1.06);opacity:.85}}
+.app,.app:has([data-room=profile]){isolation:isolate;background:linear-gradient(#94d5f3,#e4f7ff 36%,#fff6dc 67%,var(--cream))}
+.app>.daylight{position:fixed;background:url(/assets/sky/hills.webp) center bottom/max(100%,800px) auto no-repeat}
+.app:has([data-room=home])>.daylight{opacity:.32}
+.app:has([data-room=private],[data-room=admin]){background:linear-gradient(#96b8e5,#ffc59d 54%,#ffeed4 88%)}
+.app:has([data-room=private],[data-room=admin]) .mist{filter:sepia(.24)}
+.app:has(.chat,.split)>.daylight{background:none}
+.app:has(.chat,.split)>.daylight:after{content:'';position:absolute;inset:auto -5% -8vw;height:36vw;background:url(/assets/sky/cumulus.webp) bottom left/56% auto no-repeat,url(/assets/sky/cumulus.webp) right -15% bottom -3vw/66% auto no-repeat}
+.app:has(.chat,.split) .bar,.app:has(.chat,.split) .chat{background:transparent;border:0;box-shadow:none}
+.app:has(.chat,.split) .bar{padding:14px var(--space) 6px}
+.app:has(.chat,.split) .bar:after{display:none}
+.app .bar h1{font-size:clamp(30px,4vw,52px)}
+.app .bar p{max-width:min(70%,54ch);color:#203d59;text-wrap:balance}
+.chat .msgs{padding:18px clamp(14px,3vw,36px) 12px;gap:14px;scrollbar-width:thin;mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 6px),transparent)}
+.chat .msgs .meta{color:#243d58;margin:0 12px 16px;gap:10px}
+.chat .msgs .meta b{color:#132f4c}
+.chat .msgs .m .bub{
+ --puff:#fffefa;position:relative;background:var(--puff);color:var(--navy);
+ border-radius:26px 32px 28px 12px;min-width:86px;padding:13px 20px;
+ box-shadow:inset 0 -5px 8px #acd6ef40,0 8px 20px #25558814;
+}
+.chat .msgs .m.mine .bub{--puff:#fff0b8;border-radius:32px 26px 12px 28px;box-shadow:inset 0 -6px 9px #ffbd5429,0 8px 20px #3a5b7214}
+.chat .msgs .bub:before{content:'';position:absolute;left:10px;width:64px;height:20px;bottom:calc(100% - 5px);box-shadow:none;border-radius:0;background:radial-gradient(ellipse 15px 12px at 16px 100%,var(--puff) 94%,transparent),radial-gradient(ellipse 19px 19px at 35px 100%,var(--puff) 94%,transparent),radial-gradient(ellipse 12px 10px at 52px 100%,var(--puff) 94%,transparent)}
+.chat .msgs .mine .bub:before{left:auto;right:10px;scale:-1 1}
+.chat .mine .read-more{color:#664100}
+.chat .empty{background:#fffdf4ef;padding:24px;border-radius:40px;box-shadow:0 12px 50px #214d7717;color:var(--navy-600);text-wrap:balance}
+.chat .empty b{font-size:26px}
+.chat .empty svg{background:var(--yellow-100);color:#854414}
+.chat .composer{border:1px solid white;box-shadow:0 6px 26px #29447026;border-radius:30px;padding:7px;background:#fffefa}
+.chat .composer:focus-within{box-shadow:0 0 0 3px var(--brand-300)}
+.chat .composer button{border-radius:30px}
+.chat .notice{border-radius:18px;background:#fffaf1e8}
+.chat .typing,.chat .send-state{color:var(--navy)}
+.chat .err:not(:empty){background:#fff6ec;border-radius:12px}
+@media(max-width:650px){
+ .app>.daylight .mist{left:-28%;top:20%}
+ .app>.daylight .east{left:auto;right:-32%;top:57%}
+ .app>.daylight .orb{right:6%;top:5%}
+ .app>.daylight .flight{top:19%;left:63%}
+ .app:has(.chat,.split)>.daylight:after{background-size:108% auto,88% auto;bottom:-1%;height:52vw}
+ .app:has(.chat,.split) .bar{padding:7px 12px 0}
+ .app .bar p{font-size:12px}
+ .chat .msgs .m .bub{padding:11px 16px}
+}
+/* Rolling meadow */
+.site[data-room] .page-top,.dash .morning{
+ background:linear-gradient(160deg,#96d6f4,#e2f5ff 54%,#ffebbb);isolation:isolate;
+}
+.site[data-room] .page-top:after,.dash .morning:after{
+ inset:auto 0 0 auto;width:100%;height:100%;background:url(/assets/sky/hills.webp) right bottom/auto 98% no-repeat;
+ mask-image:linear-gradient(90deg,transparent 32%,black 72%);opacity:1;z-index:-1
+}
+:is(.page-top,.morning) .daylight{z-index:-2}
+:is(.page-top,.morning) .mist{left:24%;top:-18%;opacity:.6;width:32%}
+:is(.page-top,.morning) .east{left:auto;right:-7%;top:12%;width:26%}
+:is(.page-top,.morning) .flight{left:72%;top:16%;width:16%}
+:is(.page-top,.morning) .orb{width:clamp(52px,6vw,90px);right:10%}
+.site[data-room=posters] .page-top{background:linear-gradient(156deg,#e3edf7,#ffe6b2 72%,#ffac72)}
+.site[data-room=posters] .page-top:after{filter:sepia(.25)}
+.site[data-room=forum] .page-top:after{background-image:url(/assets/sky/cumulus.webp)}
+.dash .morning{padding:clamp(32px,5vw,68px) clamp(20px,4vw,56px);border-radius:32px}
+.shortcuts .tile{overflow:hidden;min-height:150px;justify-content:flex-start;background:linear-gradient(125deg,#fffef5,#f9eccd);isolation:isolate}
+.shortcuts .tile:after{content:'';position:absolute;z-index:-1;right:-14%;bottom:-22%;width:70%;height:95%;background:var(--plant,url(/assets/garden/cosmos.webp)) center/contain no-repeat;rotate:-18deg}
+.shortcuts .tile:nth-child(2){--plant:url(/assets/sky/cumulus.webp);background:linear-gradient(140deg,#f7fcff,#8ed3fa)}
+.shortcuts .tile:nth-child(2):after{width:95%;bottom:-31%;rotate:0deg}
+.shortcuts .tile:nth-child(3){--plant:url(/assets/garden/cornflower.webp);background:linear-gradient(140deg,#fffafa,#dfddff)}
+.shortcuts .tile:nth-child(4){--plant:url(/assets/garden/sunflower.webp);background:linear-gradient(140deg,#fffef5,#ffdf97)}
+.dash .shortcuts .tile{justify-content:space-between;text-shadow:0 1px 4px white}
+.dash .shortcuts .tile svg:first-child{background:#ffffffe8}
+.site .article__body{max-width:66ch;margin-inline:auto;line-height:1.85}
+.site .article__body p:first-child:first-letter{float:left;font:normal 3.6em/.9 var(--font-display);margin:6px 9px 0 0;color:#347666}
+@media(max-width:700px){
+ .site[data-room] .page-top:after,.dash .morning:after{background-size:auto 100%;height:98px;mask-image:none}
+ .site[data-room] .page-top,.dash .morning{padding-bottom:98px}
+ .dash .morning h1{max-width:95%}
+ :is(.page-top,.morning) .flight{top:auto;bottom:52px;left:52%;width:35%;height:46px}
+ :is(.page-top,.morning) .orb{top:auto;bottom:53px}
+ .shortcuts .tile:after{height:76%;bottom:-16%}
+ .shortcuts .tile{min-height:132px}
+}
+/* Sunset gallery and reading space */
+.pgrid .pth{aspect-ratio:auto;padding:9px;display:flex;flex-direction:column;align-items:stretch;background:#fffef8;border:1px solid #e9dcc0;border-radius:20px;text-align:left;color:var(--navy);box-shadow:0 8px 22px #85572a12}
+.pgrid .pth img{height:auto;aspect-ratio: .71;object-fit:contain;background:#f9eedb;border-radius:13px}
+.pth span{display:flex;gap:9px;align-items:baseline;padding:13px 4px 9px;font:400 clamp(16px,1.6vw,23px)/1.15 var(--font-display)}
+.pth small{font:700 11px var(--font-sans);color:#935120}
+.viewer{background:linear-gradient(180deg,#103751,#235971 60%,#ffbf91);isolation:isolate}
+.viewer:before{content:'';position:absolute;inset:0;z-index:-1;background:url(/assets/sky/hills.webp) bottom center/max(860px,100%) auto no-repeat,radial-gradient(circle at 84% 49%,#ffe5a4 0 4%,#ffc57550 4.2%,transparent 18%),url(/assets/sky/cumulus.webp) 114% 52%/40% auto no-repeat,url(/assets/sky/cumulus.webp) -24% 32%/44% auto no-repeat;opacity:.62}
+.vbar .btn{min-width:44px;min-height:44px;padding:0 10px;border-radius:50%;font-size:17px}
+.vbar b{flex:none;font-size:13px;color:#fff1b9}
+.vtopic{flex:1;text-align:center;font:400 23px/1.1 var(--font-display)}
+.vdots i.cur{background:linear-gradient(to right,#ffe286 var(--read),#ffffff92 var(--read));box-shadow:0 0 0 1px #fff}
+.vscroll img{box-shadow:0 10px 36px #061e3855}
+.vscroll img.zoom{max-width:1280px;margin-inline:auto}
+.vfoot{background:#10334bf7;border-radius:26px 26px 0 0;box-shadow:0 -5px 20px #18355021}
+.viewer .vrow button{border-radius:30px}
+@media(max-width:650px){
+ .vbar{flex-wrap:wrap;padding:6px 12px}
+ .vbar b{flex:1}
+ .vtopic{order:5;flex-basis:100%;font-size:19px;padding-bottom:5px}
+ .vhint{font-size:12px}
+ .pth span{flex-direction:column;gap:5px}
+}
+@media(max-height:500px){.vtopic{display:none}.vbar b{flex:1}}
+@media(prefers-reduced-motion:no-preference){
+ .shortcuts .tile:after{transition:transform .55s var(--ease-soft)}
+ .shortcuts .tile:is(:hover,:focus-visible):after{transform:rotate(10deg) translateY(-8%)}
+ .pgrid .pth:hover{transform:translateY(-6px) rotate(-1deg)}
+ .chat .msgs[aria-live=polite] .m:last-child{animation:puff-in .38s var(--ease-soft)}
+ @keyframes puff-in{from{opacity:.4;transform:translateY(9px)}}
+}
+.flight canvas{display:block;width:100%;height:auto;transform:translateY(-32%)}
+.flight:has(canvas) i{display:none}
+.app:has(.chat) .flight{width:clamp(165px,22vw,340px);left:48%;top:22%}
+@media(prefers-reduced-motion:reduce){.daylight .mist{transition:none;translate:none}}
+.app [data-room=admin] .detail{background:#fff6e52b;backdrop-filter:none}
+.app [data-room=admin] .detail .back{background:#fffcf0e8}
+.app [data-room=admin] .detail .chat{background:transparent}
+@media(max-width:700px){
+ .site[data-room] .page-top:after,.dash .morning:after{height:auto;aspect-ratio:2.5;max-height:144px;background-size:100% 100%}
+ .site[data-room] .page-top,.dash .morning{padding-bottom:clamp(105px,32vw,150px)}
+ .site[data-room] .page-top p{max-width:100%}
+ .app:has(.chat) .flight{top:50%;left:48%}
+}
+/* Close-up flowers frame the profile; keep all form controls on clear paper. */
+.app:has([data-room=profile])>.daylight:after{
+ content:'';position:absolute;inset:auto 0 0;height:45%;
+ background:url(/assets/garden/cosmos.webp) left -4vw bottom -6vh/auto 94% no-repeat,
+ url(/assets/garden/daisy.webp) left 9vw bottom -9vh/auto 72% no-repeat,
+ url(/assets/garden/sunflower.webp) right 0 bottom -4vh/auto 100% no-repeat
+}
+[data-room=profile] .page .card{background:#fffdf6;border:1px solid white;border-radius:26px;box-shadow:0 12px 34px #20494c14}
+[data-room=profile] .card h2{font:400 28px/1.15 var(--font-display);letter-spacing:-.02em}
+.site[data-room=forum] .chat-preview .m{border-radius:28px 28px 28px 8px;background:#f1f9ff}
+.site[data-room=forum] .chat-preview .m:nth-child(even){background:#fff2c8;border-radius:28px 28px 8px 28px}
+.site[data-room=forum] .chat-preview .bub{background:transparent;padding:4px}
+.site[data-room=forum] .chat-note{background:linear-gradient(105deg,#cceeff,#fff4cd)}
+
+
+@media(prefers-reduced-motion:no-preference){
+ .app:has([data-room=profile])>.daylight:after{transform-origin:bottom;animation:meadow-air 6s ease-in-out infinite alternate}
+ @keyframes meadow-air{from{transform:skewX(-2deg)}to{transform:skewX(2deg)}}
+}

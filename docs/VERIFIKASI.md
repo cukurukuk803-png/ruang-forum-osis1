@@ -47,3 +47,10 @@ WebGL2 berhasil dirender dengan Mesa llvmpipe melalui Vulkan pada CPU. Sebelum p
 ## Paket Android
 
 Jalankan `python3 scripts/package-site.py` setelah menambahkan berkas baru ke indeks Git. Skrip menyusun ulang `site (1).zip`, membandingkan isi dengan berkas kerja, lalu mengganti ZIP lama. Arsip memuat program Node, aset, panduan, katalog dan tes. Jangan menimpa source aktif dengan ZIP terdahulu. Paket memerlukan server Node dan konfigurasi PostgreSQL untuk produksi.
+
+## Langit dan ruang baca
+
+- Mode standar tes browser menyalakan pengurangan gerakan. Dengan QA_WEBGL=1, tes juga mengaktifkan gerakan di obrolan publik, menunggu kanvas Three.js muncul, lalu memastikan kanvas dilepas saat pengurangan gerakan diaktifkan kembali. Jalankan varian ini pada browser yang mendukung WebGL 2 dan tidak menggunakan penghemat data.
+- Model camar berasal dari assets/sky/gull.glb. Kedua kelompok sayap mengikuti sumbu X lokal. Awan dan bukit menggunakan hasil render transparan Blender agar tidak membutuhkan konteks WebGL tambahan. Jika model gagal dimuat, versi WebP tetap terlihat.
+- Sumber tersedia di art/Langit.blend dan art/sky.py. Situs dan paket Android sudah memuat semua hasil ekspor. Blender hanya diperlukan untuk membuat ulang aset.
+- Pada poster, periksa tombol 2× dan ketuk bagian gambar untuk memperbesar. Setelah kembali ke 1×, kontrol lanjut pada poster wajib tetap mengikuti waktu baca dan posisi gulir.

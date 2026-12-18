@@ -7,7 +7,7 @@ function shell(fn){
                 :[['/home','dashboard','Dashboard'],['/admin','admin','Admin'],['/posters','poster','Poster']]
   const nav=siteNav(p==='/forum'?'/chat':p,items)
   const main=h('main',{id:'main','data-room':p.slice(1)});
-  root.replaceChildren(h('div',{class:'app'},nav,main));
+  root.replaceChildren(h('div',{class:'app'},skyScene(['/chat','/private','/forum','/admin'].includes(p)),nav,main));
   if(['/chat','/private','/admin'].includes(p)||p==='/forum')fitConversation()
   Promise.resolve(fn(main)).catch(e=>main.append(retryBlock(e)));
 }
@@ -197,7 +197,7 @@ function dashboard(main,name,cls){
   const hour=wita(Date.now()).getUTCHours()
   const time=hour<5||hour>=18?'malam':hour<11?'pagi':hour<15?'siang':'sore'
   const grid=h('div',{class:'dash'},
-    h('header',{class:'morning'},h('span',{class:'eyebrow'},fmtDateFull(Date.now())),
+    h('header',{class:'morning'},skyScene(),h('span',{class:'eyebrow'},fmtDateFull(Date.now())),
       h('h1',{},'Selamat '+time+', '+name+'!',cls?h('small',{},cls):null)))
   main.append(grid)
   return grid
